@@ -1,0 +1,15 @@
+{
+  "fps": 30, "duration": 30, "W": 1080, "H": 1920,
+  "headlines": [
+    {"id":"h1","t0":0.7,"iv":0.3,"out":[3.7,4.0],"y":400,"size":88,"lines":[["THERE","ARE","MORE"],["OF","THESE..."]],"gold":["MORE"]},
+    {"id":"h2","t0":4.4,"iv":0.3,"out":[9.3,9.7],"y":420,"size":108,"lines":[["MILKY","WAY"]]},
+    {"id":"h3","t0":10.7,"iv":0.3,"out":[15.6,16.0],"y":420,"size":96,"lines":[["...THAN","THESE","[TREE]"]],"green":["[TREE]"]},
+    {"id":"h5","t0":23.35,"iv":0.24,"out":[26.8,27.2],"y":370,"size":82,"lines":[["BUT","WE","LOSE"],["BILLIONS"],["EVERY","YEAR"]],"gold":["BILLIONS"]},
+    {"id":"h6","t0":27.45,"iv":0.25,"out":null,"y":420,"size":94,"lines":[["FOLLOW","FOR"],["MORE","FACTS"]],"green":["FACTS"]}
+  ],
+  "counter2": {"t0":5.0,"t1":7.6,"to":4e11,"swap":7.7},
+  "counter4": {"t0":17.0,"t1":21.0,"to":3e12},
+  "counter5": {"t0":23.8,"t1":26.8,"from":3e12,"rate":1.7e9},
+  "whoosh": [[3.8,1.2,"up"],[9.3,0.7,"down"],[15.8,0.8,"up"],[22.7,0.7,"up"],[26.8,0.7,"down"]],
+  "hit": 10.0, "land": 10.55, "sprout": [11.0,12.9], "chime": 28.75
+}
