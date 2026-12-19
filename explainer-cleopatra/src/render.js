@@ -328,7 +328,7 @@ function timelineLine(t, a) {
 }
 
 // date tag dropping onto an event
-function dateTag(t, label, wx, t0, heightAbove, out) {
+function dateTag(t, label, wx, t0, heightAbove, out, clear) {
   const k = prog(t, t0, t0 + 0.5);
   const a = Math.min(clamp(k * 3), out ? 1 - prog(t, out[0], out[1]) : 1) * clamp((CAMZ - 0.45) / 0.3);
   if (a <= 0) return;
@@ -338,7 +338,9 @@ function dateTag(t, label, wx, t0, heightAbove, out) {
   ctx.font = `400 64px ${HEAD}`;
   const w = ctx.measureText(label).width + 52;
   ctx.strokeStyle = C.gold; ctx.lineWidth = 4; ctx.setLineDash([8, 8]);
-  ctx.beginPath(); ctx.moveTo(x, y + 36); ctx.lineTo(x, LINE_Y - 16); ctx.stroke(); ctx.setLineDash([]);
+  const pinEnd = LINE_Y - clear * ISC;
+  if (pinEnd > y + 40) { ctx.beginPath(); ctx.moveTo(x, y + 36); ctx.lineTo(x, pinEnd); ctx.stroke(); }
+  ctx.setLineDash([]);
   ctx.fillStyle = C.ink; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 38, w, 76, 38); ctx.fill();
   ctx.strokeStyle = C.gold; ctx.lineWidth = 4; ctx.stroke();
   ctx.fillStyle = C.goldL; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -359,10 +361,24 @@ function headline(h, t) {
   });
   const d = darkAt(540);
   if (h.banner) {
-    const bw = Math.max(...lines.map(l => l.total)) + 90, bh = lines.length * lh + 50;
+    // card grows with the words revealed so far, anchored to the text block
+    let kk = 0, nl = 0, right = -1e9, left = 1e9;
+    lines.forEach(L => {
+      let x = 540 - L.total / 2, any = 0;
+      L.line.forEach((_, wi) => {
+        const p = eout(prog(t, h.t0 + kk * h.iv, h.t0 + kk * h.iv + 0.3)); kk++;
+        if (p > 0) { right = Math.max(right, x + L.ws[wi] * p); left = Math.min(left, 540 - L.total / 2); }
+        x += L.ws[wi] + gap; any = Math.max(any, p);
+      });
+      nl += any;
+    });
+    if (left > right) { left = 540 - lines[0].total / 2; right = left + h.size * 0.5; }
+    const pad = 45, top = h.y - lh / 2 - 25;
+    const bx = left - pad, bw = right - left + 2 * pad, bh = Math.max(1, nl) * lh + 50;
     const k = eback(prog(t, h.t0 - 0.15, h.t0 + 0.25));
     const flash = h.flash ? 0.5 + 0.5 * Math.sin((t - h.t0) * 14) : 0;
-    ctx.save(); ctx.globalAlpha = outA; ctx.translate(540, h.y + (lines.length - 1) * lh / 2); ctx.scale(k, k);
+    ctx.save(); ctx.globalAlpha = outA * clamp(k);
+    ctx.translate(bx + bw / 2, top + bh / 2); ctx.scale(k, k);
     ctx.fillStyle = 'rgba(10,10,20,0.92)'; ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 30); ctx.fill();
     if (h.flash) { ctx.strokeStyle = `rgba(255,77,77,${0.4 + 0.6 * flash})`; ctx.lineWidth = 6; ctx.stroke(); }
     ctx.restore();
@@ -423,9 +439,9 @@ const CAP_SIZE = 50, CAP_Y = 1482, CAP_MAXW = 860;
 const CHUNKS = [];
 (function buildChunks() {
   ctx.font = `700 ${CAP_SIZE}px ${BODY}`;
-  for (const line of VO) {
+  VO.forEach((line, li) => {
     let cur = [];
-    const flush = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
+    const flush = () => { if (cur.length) { cur.li = li; CHUNKS.push(cur); } cur = []; };
     line.words.forEach(w => {
       const trial = [...cur, w].map(x => x.w).join(' ');
       if (cur.length >= 4 || ctx.measureText(trial).width > CAP_MAXW) flush();
@@ -433,13 +449,15 @@ const CHUNKS = [];
       if (/[,.]$/.test(w.w)) flush();
     });
     flush();
-  }
+  });
   for (let i = 0; i < CHUNKS.length; i++) {
     const c = CHUNKS[i];
     c.start = c[0].t0 - 0.08;
     const next = CHUNKS[i + 1];
     const end = c[c.length - 1].t1 + 0.4;
     c.end = next && next[0].t0 - 0.08 < end ? next[0].t0 - 0.08 : end;
+    c.joinNext = !!(next && next.li === c.li && Math.abs(c.end - (next[0].t0 - 0.08)) < 1e-6);
+    if (c.joinNext) next.joinPrev = true;
   }
 })();
 function captions(t) {
@@ -449,7 +467,7 @@ function captions(t) {
   const sp = ctx.measureText(' ').width;
   const ws = c.map(w => ctx.measureText(w.w).width);
   const total = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
-  const pin = eout(prog(t, c.start, c.start + 0.14)), pout = prog(t, c.end - 0.1, c.end);
+  const pin = c.joinPrev ? 1 : eout(prog(t, c.start, c.start + 0.14)), pout = c.joinNext ? 0 : prog(t, c.end - 0.1, c.end);
   const a = pin * (1 - pout);
   const y = CAP_Y + (1 - pin) * 16;
   ctx.save(); ctx.globalAlpha = a;
@@ -530,18 +548,19 @@ function sceneTimeline(t) {
   const mk = prog(t, 19.0, 19.6), fk = prog(t, 19.45, 19.9);
   icon(() => moonFlag(mk, fk), X.moon, ISC, a);
   // small rocket icon hovering by the moon in the zoomed-out reveal
-  const hov = env(t, 21.2, 21.7, 25.8, 26.2);
+  const hov = env(t, 22.1, 22.5, 25.8, 26.2);
   if (hov > 0) icon(() => rocket(t, 1), { screen: sx(X.moon) + 10 }, ISC * 0.8, hov, -260 * ISC + Math.sin(t * 3) * 8);
   // mammoth walk-on in the bonus
   if (t > 26.0) {
     const wk = eio(prog(t, 26.3, 27.7));
-    const xs = lerp(-220, sx(yx(-2130)), wk);
-    icon(() => mammoth(t, wk < 1 ? 1 : 0), { screen: xs }, ISC * 1.1, prog(t, 26.2, 26.5));
+    const target = sx(X.pyr) + 215 * ISC + 180 * ISC * 1.1 + 20;
+    const xs = lerp(W + 260, target, wk);
+    icon(() => { ctx.scale(-1, 1); mammoth(t, wk < 1 ? 1 : 0); }, { screen: xs }, ISC * 1.1, prog(t, 26.2, 26.5));
   }
   // date tags
-  dateTag(t, '~2560 BC', X.pyr, TL.tags.pyr, 370, [8.9, 9.25]);
-  dateTag(t, '69 BC', X.cleo, TL.tags.cleo, 440, [14.9, 15.25]);
-  dateTag(t, '1969', X.moon, TL.tags.moon, 390, [20.7, 21.0]);
+  dateTag(t, '~2560 BC', X.pyr, TL.tags.pyr, 370, [8.7, 9.0], 300);
+  dateTag(t, '69 BC', X.cleo, TL.tags.cleo, 440, [14.6, 14.95], 350);
+  dateTag(t, '1969', X.moon, TL.tags.moon, 390, [20.7, 21.0], 262);
 }
 
 function bracket(t, xa, xb, y, col, t0, label, pulse) {

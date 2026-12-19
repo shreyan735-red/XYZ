@@ -176,7 +176,7 @@ n, st = seg(0.3); place(sfx, np.sin(2 * np.pi * 180 * st) * np.exp(-st * 25), TL
 n, st = seg(2.4)
 boom = np.sin(2 * np.pi * np.cumsum(36 + 50 * np.exp(-st * 7)) / SR) * np.exp(-st * 1.8)
 impact = lp(rng.standard_normal(n), 2500) * np.exp(-st * 5)
-place(sfx, boom * 1.0 + impact * 0.3, TL['hit'], 0.9)
+place(sfx, boom * 1.0 + impact * 0.3, TL['hit'], 0.75)
 # mammoth footsteps
 for t in np.arange(26.4, 27.7, 0.33):
     n, st = seg(0.25); place(sfx, np.sin(2 * np.pi * 60 * st) * np.exp(-st * 18) + lp(rng.standard_normal(n), 300) * np.exp(-st * 30) * 0.4, t, 0.35)
@@ -203,6 +203,8 @@ envv = np.convolve(np.abs(vo), np.ones(win) / win, mode='same')
 duck = 1 - 0.55 * np.clip(envv / (envv.max() * 0.25), 0, 1)
 duck = np.convolve(duck, np.ones(win) / win, mode='same')
 m = music * duck * 0.45
+sduck = 1 - 0.5 * (1 - duck) / 0.55  # SFX dip ~5 dB under the voice
+sfx = sfx * sduck
 d = int(0.012 * SR)
 L = vo + m + sfx * 0.9
 R = vo.copy(); R[d:] += m[:-d]; R += sfx * 0.9
