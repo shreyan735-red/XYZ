@@ -286,9 +286,9 @@ const CAP_SIZE = 58, CAP_Y = 1478, CAP_MAXW = 900;
 const CHUNKS = [];
 (function buildChunks() {
   setFont(CAP_SIZE, 500);
-  for (const line of VO) {
+  VO.forEach((line, li) => {
     let cur = [];
-    const flush = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
+    const flush = () => { if (cur.length) { cur.li = li; CHUNKS.push(cur); } cur = []; };
     line.words.forEach((w, i) => {
       const trial = [...cur, w].map(x => x.w).join(' ');
       if (cur.length >= 4 || ctx.measureText(trial).width > CAP_MAXW) flush();
@@ -296,14 +296,16 @@ const CHUNKS = [];
       if (/,$/.test(w.w)) flush();
     });
     flush();
-    // chunk display windows
-  }
+  });
   for (let i = 0; i < CHUNKS.length; i++) {
     const c = CHUNKS[i];
     c.start = c[0].t0 - 0.08;
     const next = CHUNKS[i + 1];
     const end = c[c.length - 1].t1 + 0.45;
     c.end = next && next[0].t0 - 0.08 < end ? next[0].t0 - 0.08 : end;
+    // chunks of the same sentence hand over without fading
+    c.joinNext = !!(next && next.li === c.li && Math.abs(c.end - (next[0].t0 - 0.08)) < 1e-6);
+    if (c.joinNext) next.joinPrev = true;
   }
 })();
 function captions(t) {
@@ -313,8 +315,8 @@ function captions(t) {
   const sp = ctx.measureText(' ').width;
   const ws = c.map(w => ctx.measureText(w.w).width);
   const total = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
-  const pin = eout(prog(t, c.start, c.start + 0.14));
-  const pout = prog(t, c.end - 0.1, c.end);
+  const pin = c.joinPrev ? 1 : eout(prog(t, c.start, c.start + 0.14));
+  const pout = c.joinNext ? 0 : prog(t, c.end - 0.1, c.end);
   const a = pin * (1 - pout);
   const y = CAP_Y + (1 - pin) * 18;
   let x = W / 2 - total / 2;
