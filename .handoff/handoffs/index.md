@@ -1,0 +1,1 @@
+2026-12-19T07:01:11.335Z | xyz, crash test, node-beam, physics, three.js, github pages, crumple, supercar | Goal: XYZ v0.1, a 3D browser crash test for mid-range Android in landscape. Core intent: prove a node-beam car can crump | 2026-12-19/handoff-2026-12-19T07-01-11-335Z.md
