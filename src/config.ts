@@ -29,7 +29,7 @@ export const CAR = {
 
   // Beam materials. k = N/m, c = N s/m, strains are relative to original rest length.
   cabin: { k: 500_000, c: 400, yieldStrain: 0.12, breakStrain: 0.45 },
-  crumple: { k: 260_000, c: 300, yieldStrain: 0.06, breakStrain: 0.3 },
+  crumple: { k: 320_000, c: 300, yieldStrain: 0.07, breakStrain: 0.3 },
   bumper: { k: 160_000, c: 220, yieldStrain: 0.05, breakStrain: 0.22 },
   minRestRatio: 0.4, // plastic flow cannot shorten a beam below this * original (material piles up)
   maxRestRatio: 1.25,

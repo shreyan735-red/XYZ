@@ -137,7 +137,7 @@ export class CarBody {
   constructor(sim: Sim) {
     this.sim = sim;
     const def = sim.def;
-    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.35, roughness: 0.32, envMapIntensity: 1 });
+    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.35, roughness: 0.32, side: THREE.DoubleSide });
     // pick two reference neighbours per node for its local frame
     const n = def.nodeCount;
     const nbr: number[][] = Array.from({ length: n }, () => []);

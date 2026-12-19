@@ -26,7 +26,7 @@ src/
     audio.ts         Web Audio engine + crash sounds (synthesised, no files).
     debugView.ts     Beam lines coloured by state.
     cameras.ts       Chase + orbit cameras.
-  ui/                Plain HTML/CSS HUD, touch + keyboard input.
+  ui/                Plain HTML/CSS HUD (style.css), touch + keyboard input (input.ts).
   main.ts            Wiring, frame loop, adaptive resolution.
 tests/               Vitest, headless Node, physics only.
 ```
@@ -40,6 +40,9 @@ npm test          # headless physics tests (vitest)
 npm run dev       # local dev server
 npm run build     # typecheck + production build into dist/
 npm run typecheck
+# browser check (Playwright, 915x412 touch): every button, multi-touch, screenshots -> docs/screenshots
+npm run build && npx vite preview --port 4173 &
+node scripts/browser-check.cjs
 ```
 Deploy: `.github/workflows/deploy.yml` tests, builds with `BASE_PATH=/<repo>/`, publishes to Pages.
 
