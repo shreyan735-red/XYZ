@@ -566,7 +566,6 @@ export class Sim {
       const oy = this.pos[h + 1] + uy * WHEELS.attachUp + ry * off;
       const oz = this.pos[h + 2] + uz * WHEELS.attachUp + rz * off;
       const hit = world.raycast(ox, oy, oz, -ux, -uy, -uz, maxT);
-      const prevComp = this.comp[w];
       if (hit < 0) {
         this.comp[w] = 0;
         this.wheelContact[w] = 0;
@@ -580,12 +579,29 @@ export class Sim {
       if (susp < 0) susp = 0;
       const comp = WHEELS.restLength - susp;
       this.comp[w] = comp;
-      const compVel = (comp - prevComp) / dt;
-      let Fs = WHEELS.springK * comp + WHEELS.damperC * compVel;
-      if (Fs < 0) Fs = 0;
       const nx = nrm[0];
       const ny = nrm[1];
       const nz = nrm[2];
+      // Damper velocity = approach speed of the mount towards the surface. Using the
+      // mount velocity (not d(comp)/dt) keeps it continuous when a ray suddenly finds
+      // a surface (landing, ramp edge), so the damper cannot spike.
+      let avx = 0;
+      let avy = 0;
+      let avz = 0;
+      for (let j = 0; j < m.mountNodes.length; j++) {
+        const q = m.mountNodes[j] * 3;
+        const wt = m.mountWeights[j];
+        avx += vel[q] * wt;
+        avy += vel[q + 1] * wt;
+        avz += vel[q + 2] * wt;
+      }
+      const nUp = Math.max(0.3, -(nx * -ux + ny * -uy + nz * -uz));
+      let compVel = -(avx * nx + avy * ny + avz * nz) / nUp;
+      if (compVel > WHEELS.maxDamperVel) compVel = WHEELS.maxDamperVel;
+      else if (compVel < -WHEELS.maxDamperVel) compVel = -WHEELS.maxDamperVel;
+      let Fs = WHEELS.springK * comp + WHEELS.damperC * compVel;
+      if (Fs < 0) Fs = 0;
+      else if (Fs > WHEELS.maxSuspensionForce) Fs = WHEELS.maxSuspensionForce;
       // contact-plane basis from the steered wheel forward
       let fx = this.wheelFwd[w3];
       let fy = this.wheelFwd[w3 + 1];
@@ -602,16 +618,9 @@ export class Sim {
       const sy = fz * nx - fx * nz;
       const sz = fx * ny - fy * nx;
       // contact velocity = weighted mount node velocity
-      let cvx = 0;
-      let cvy = 0;
-      let cvz = 0;
-      for (let j = 0; j < m.mountNodes.length; j++) {
-        const q = m.mountNodes[j] * 3;
-        const wt = m.mountWeights[j];
-        cvx += vel[q] * wt;
-        cvy += vel[q + 1] * wt;
-        cvz += vel[q + 2] * wt;
-      }
+      const cvx = avx;
+      const cvy = avy;
+      const cvz = avz;
       const vl = cvx * fx + cvy * fy + cvz * fz;
       const vs = cvx * sx + cvy * sy + cvz * sz;
       const maxF = (m.front ? WHEELS.friction : WHEELS.friction * WHEELS.rearGrip) * Fs;

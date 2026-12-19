@@ -1,0 +1,86 @@
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --pad: 10px;
+  --glass: rgba(12, 16, 22, 0.55);
+  --line: rgba(255, 255, 255, 0.18);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #0b0f14; color: #eef2f6;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none; -webkit-user-select: none; touch-action: none; overscroll-behavior: none;
+}
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+
+.btn {
+  font: 600 12px/1 system-ui, sans-serif; color: #eef2f6; background: var(--glass);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 32px;
+  backdrop-filter: blur(4px); touch-action: none; cursor: pointer; white-space: nowrap;
+}
+.btn.on { background: rgba(255, 170, 40, 0.85); color: #111; border-color: transparent; }
+.btn-hot { background: rgba(220, 50, 40, 0.75); border-color: transparent; }
+.btn-small { padding: 6px 8px; min-height: 26px; font-size: 11px; }
+.btn:active { transform: scale(0.96); }
+
+.bar { position: fixed; top: calc(var(--sat) + var(--pad)); display: flex; gap: 6px; z-index: 5; }
+.bar-left { left: calc(var(--sal) + var(--pad)); }
+.bar-right { right: calc(var(--sar) + var(--pad)); }
+
+.hud {
+  position: fixed; top: calc(var(--sat) + 52px); left: 50%; transform: translateX(-50%);
+  display: flex; gap: 14px; padding: 5px 12px; border-radius: 10px; background: var(--glass);
+  border: 1px solid var(--line); z-index: 4; pointer-events: none;
+}
+.stat { display: flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+.stat span { font: 700 18px/1 system-ui, sans-serif; min-width: 2.2em; text-align: right; }
+.stat small { font-size: 10px; opacity: 0.75; }
+
+.debug {
+  position: fixed; left: calc(var(--sal) + var(--pad)); top: calc(var(--sat) + 52px); z-index: 4;
+  width: 200px; padding: 6px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--line); font: 11px/1.35 ui-monospace, Menlo, monospace;
+}
+.debug #debug-text { white-space: pre; margin-bottom: 6px; }
+.debug #batch-text { white-space: pre-wrap; margin-top: 4px; max-height: 70px; overflow: hidden; }
+.hidden { display: none !important; }
+
+.steer {
+  position: fixed; left: calc(var(--sal) + 14px); bottom: calc(var(--sab) + 14px);
+  width: 200px; height: 84px; border-radius: 42px; background: var(--glass);
+  border: 1px solid var(--line); touch-action: none; z-index: 5;
+}
+.steer-track { position: absolute; left: 42px; right: 42px; top: 50%; height: 4px; margin-top: -2px; background: var(--line); border-radius: 2px; }
+.steer-knob {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.85); box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  pointer-events: none; transition: transform 0.08s linear;
+}
+.steer.active .steer-knob { transition: none; }
+
+.pedals { position: fixed; right: calc(var(--sar) + 14px); bottom: calc(var(--sab) + 14px); display: flex; gap: 10px; align-items: flex-end; z-index: 5; }
+.pedal {
+  border: 1px solid var(--line); color: #fff; font: 800 13px/1 system-ui, sans-serif; letter-spacing: 1px;
+  border-radius: 14px; touch-action: none; backdrop-filter: blur(4px); cursor: pointer;
+}
+.pedal-brake { width: 78px; height: 78px; background: rgba(200, 40, 40, 0.55); }
+.pedal-gas { width: 84px; height: 118px; background: rgba(40, 170, 70, 0.55); }
+.pedal.down { filter: brightness(1.6); transform: scale(0.97); }
+
+.toast {
+  position: fixed; left: 50%; top: calc(var(--sat) + 92px); transform: translateX(-50%); z-index: 6;
+  padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.7); font-size: 12px; pointer-events: none;
+}
+.rotate {
+  position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
+  text-align: center; background: #0b0f14; font: 600 20px/1.6 system-ui, sans-serif;
+}
+.rotate div { font-size: 20px; }
+@media (orientation: portrait) { .rotate { display: flex; } }
+@media (max-height: 360px) {
+  .btn { padding: 6px 8px; min-height: 28px; font-size: 11px; }
+  .hud { top: calc(var(--sat) + 46px); }
+  .pedal-gas { height: 100px; } .pedal-brake { height: 68px; width: 70px; }
+}

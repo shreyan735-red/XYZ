@@ -46,10 +46,12 @@ export const WHEELS = {
   width: 0.28,
   axleX: 1.4, // front axle +axleX, rear -axleX
   attachUp: 0.32, // attach point above the hub node, along cage up
-  inset: 0.06, // wheel centre this far inboard of the hub node
+  inset: -0.035, // wheel centre this far inboard of the hub node (negative = outboard, flush with the arches)
   restLength: 0.25, // suspension travel (attach -> wheel centre at full droop)
   springK: 42_000,
   damperC: 3_600,
+  maxDamperVel: 4, // m/s clamp on the damper velocity
+  maxSuspensionForce: 30_000, // N, bump-stop limit per wheel
   friction: 1.15, // tyre mu (friction circle radius = mu * load)
   lateralSlipSat: 0.12, // slip angle (rad) where front lateral grip saturates
   rearGrip: 1.15, // rear friction multiplier: rear lets go last => stable understeer at the limit

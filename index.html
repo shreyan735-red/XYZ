@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0f14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>XYZ crash test</title>
+    <link rel="stylesheet" href="/src/ui/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" class="hud">
+      <div class="stat"><span id="hud-speed">0</span><small>km/h</small></div>
+      <div class="stat"><span id="hud-damage">0</span><small>% damage</small></div>
+      <div class="stat"><span id="hud-g">0.0</span><small>g max</small></div>
+    </div>
+
+    <div class="bar bar-left">
+      <button id="btn-reset" class="btn">Reset</button>
+      <button id="btn-slow" class="btn">Slow-mo 0.2x</button>
+      <button id="btn-cam" class="btn">Camera</button>
+      <button id="btn-debug" class="btn">Debug</button>
+    </div>
+    <div class="bar bar-right">
+      <button id="btn-wall" class="btn btn-hot">Wall 100</button>
+      <button id="btn-ramp" class="btn btn-hot">Ramp 100</button>
+    </div>
+
+    <div id="debug" class="debug hidden">
+      <div id="debug-text"></div>
+      <button id="btn-batch" class="btn btn-small">Run 50 crashes</button>
+      <div id="batch-text"></div>
+    </div>
+
+    <div id="steer" class="steer" aria-label="steering">
+      <div class="steer-track"></div>
+      <div id="steer-knob" class="steer-knob"></div>
+    </div>
+    <div class="pedals">
+      <button id="pedal-brake" class="pedal pedal-brake" aria-label="brake">BRAKE</button>
+      <button id="pedal-gas" class="pedal pedal-gas" aria-label="gas">GAS</button>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="rotate" class="rotate"><div>&#x21bb;<br />Rotate your phone</div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
