@@ -435,7 +435,7 @@ function sceneSplit(t) {
   const c = TL.counter4;
   const p = eio(prog(t, c.t0, c.t1));
   const v = c.to * p;
-  const unit = 80;
+  const unit = 60; // 7.5x tall green bar stays inside its own panel
   // --- top: galaxy ---
   ctx.save(); ctx.translate(slideTop, 0);
   panel(60, 290, 960, 540, 'rgba(11,16,38,0.82)', a);
@@ -487,7 +487,9 @@ function counter5(t) {
   const c = TL.counter5;
   const a = env(t, 23.5, 23.9, 26.8, 27.2);
   if (a <= 0) return;
-  const v = c.from - Math.max(0, t - c.t0) * c.rate;
+  // low digits churn every frame so the countdown reads as live
+  const fr = Math.floor(t * 30), churn = ((fr * 2654435761) % 1000003) / 1000003;
+  const v = c.from - Math.max(0, t - c.t0) * c.rate - (t > c.t0 ? churn * 9.99e6 : 0);
   monoText(commas(v), 540, 1275, 70, C.white, a);
   text('TREES AND COUNTING DOWN', 540, 1345, 26, 'rgba(245,247,255,0.7)', a, 500, 1, 3);
   // small down arrow

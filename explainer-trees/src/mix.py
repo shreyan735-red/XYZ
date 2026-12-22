@@ -142,7 +142,7 @@ place(sfx, riser, TL['hit'] - 1.4, 0.18)
 n = int(2.0 * SR); st = np.arange(n) / SR
 boom = np.sin(2 * np.pi * np.cumsum(38 + 45 * np.exp(-st * 6)) / SR) * np.exp(-st * 2.2)
 crash = lp(rng.standard_normal(n), 3500) * np.exp(-st * 4)
-place(sfx, boom * 0.9 + crash * 0.25, TL['hit'], 0.85)
+place(sfx, boom * 0.9 + crash * 0.25, TL['hit'], 0.7)
 
 # landing shimmer
 def bell(f0, dur=2.5, g=1.0):
@@ -181,6 +181,7 @@ envv = np.convolve(envv, np.ones(win) / win, mode='same')
 duck = 1 - 0.55 * np.clip(envv / (envv.max() * 0.25), 0, 1)
 duck = np.convolve(duck, np.ones(win) / win, mode='same')
 
+sfx = sfx * (1 - 0.5 * (1 - duck) / 0.55)  # SFX dip ~5 dB under the voice
 mix_m = music * duck * 0.42 + sfx * 0.9
 L = vo * 1.0 + mix_m
 R = vo * 1.0 + mix_m
