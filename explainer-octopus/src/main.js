@@ -56,7 +56,7 @@ async function init() {
       const [dist, el, az, tx, ty, sy] = mix(t, CAM), e = (el + 0.6 * Math.sin(t * 0.8)) * PI / 180, a = (az + 0.8 * Math.sin(t * 0.55)) * PI / 180;
       cam.position.set(tx + dist * Math.cos(e) * Math.sin(a), ty + dist * Math.sin(e), dist * Math.cos(e) * Math.cos(a)); cam.lookAt(tx, ty, 0); cam.setViewOffset(W, H, 0, 960 - sy, W, H); cam.updateProjectionMatrix();
       const [x, y, z, yaw, pitch, roll] = mix(t, BODY); octo.group.position.set(x, y + 0.12 * Math.sin(t * 1.3), z); octo.group.rotation.set(pitch * PI / 180, yaw * PI / 180, roll * PI / 180, 'YXZ');
-      const jet = t > 22 ? eio(prog(t, 22.75, 23.3)) * (1 - eio(prog(t, 25.4, 26.5))) : 0, reach = t > 17 && t < 22.6 ? eout(prog(t, 17.5, 18.6)) : 0.6 * env(t, 14.6, 15.8, 17.3, 17.8);
+      const jet = t > 22 ? eio(prog(t, 22.75, 23.3)) * (1 - eio(prog(t, 25.4, 26.5))) : 0, reach = t >= 17.6 && t < 22.6 ? 0.8 + 0.2 * eout(prog(t, 17.6, 18.6)) : 0.8 * env(t, 14.6, 15.8, 18, 19);
       const m = t >= 28.2 ? ['happy', 28.7, 99] : t >= 26 ? ['happy', 26, 27.4] : t >= 17.6 && t < 22.5 ? ['wow', 19.3, 20.2] : ['awake', -9, 99]; octo.setMood(t >= 17.6 && t < 19.3 || t > 20.2 && t < 26 ? 'awake' : m[0], t, { from: m[1], to: m[2] });
       octo.update(t, { pose: t > 22.5 ? 'jet' : 'reach', k: t > 22.5 ? jet : reach, xray: Math.max(env(t, 3.75, 4.35, 9, 9.1), 0.85 * env(t, 23.75, 24.15, 25.7, 26.1)), neural: env(t, 12.9, 13.7, 17.55, 17.7), look: { x: 0.4 * Math.sin(t * 0.7), y: 0.15 * Math.sin(t * 0.9) } });
       // the arms scene: three arms hold their finds in their suckers and a crab rides on a fourth
