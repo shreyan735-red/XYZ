@@ -50,6 +50,10 @@ async function segment(out, fps, from, to) {
     await browser.close();
     return;
   }
+  if (mode === 'range') { // node drive.cjs range <out.mp4> <firstFrame> <endFrame>
+    await segment(out, JSON.parse(fs.readFileSync(path.join(__dirname, 'timeline.json'))).fps, +rest[0], +rest[1]);
+    return;
+  }
   // render contiguous segments in parallel, then join them losslessly
   const { fps, duration } = JSON.parse(fs.readFileSync(path.join(__dirname, 'timeline.json'))), n = fps * duration, workers = parseInt(rest[0] || '4', 10);
   const segs = Array.from({ length: workers }, (_, i) => ({ f: `${out}.seg${i}.mp4`, a: Math.round(i * n / workers), b: Math.round((i + 1) * n / workers) }));

@@ -38,13 +38,20 @@ async function init() {
   const veil = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { a: { value: 0 }, t: { value: 0 }, dir: { value: 1 } },
     vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }',
     fragmentShader: `varying vec2 u; uniform float a, t, dir; ${NOISE}
-      float bub(vec2 p, float s, float k){ p = p * s + vec2(0., -dir * t * k); vec2 i = floor(p), f = fract(p) - .5; float h = h31(vec3(i, s)); vec2 o = (vec2(h, fract(h * 17.3)) - .5) * .5; float r = .12 + .22 * fract(h * 7.7), d = length(f - o);
+      float bub(vec2 p, float s, float k){ p = p * s + vec2(0., -dir * t * k); vec2 i = floor(p), f = fract(p) - .5; float h = h31(vec3(i, s)); vec2 o = (vec2(h, fract(h * 17.3)) - .5) * .3; float r = .10 + .18 * fract(h * 7.7), d = length(f - o);
         return smoothstep(.05, 0., abs(d - r)) * .7 + smoothstep(r, 0., d) * .12 + smoothstep(.06, 0., length(f - o - vec2(-r, r) * .4)); }
       void main(){ vec2 q = (u - .5) * vec2(.5625, 1.); vec3 p = vec3(q * 4.2 + vec2(0., -dir * t * 2.6), t * 1.3); float n = fbm(p + fbm(p * 1.8) * 1.4);
         vec3 c = mix(vec3(.01, .10, .17), vec3(.08, .46, .54), smoothstep(.25, .7, n)); c += vec3(.55, .85, .88) * smoothstep(.6, .8, n) * .55;
         c += vec3(.5, .8, .85) * (bub(q, 7., 3.4) + bub(q + 3., 13., 5.) * .6 + bub(q + 9., 24., 7.) * .35);
         gl_FragColor = vec4(c, smoothstep(0., 1., a * 1.75 - .75 * n)); }` });
   veilS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), veil));
+
+  // ---------- soft shade behind the lettering so it reads over bright water ----------
+  const shadeS = new THREE.Scene(), shade = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { k: { value: new THREE.Vector3() } },
+    vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `varying vec2 u; uniform vec3 k; float band(float y, float a, float b, float s){ return smoothstep(a - s, a + s, y) * (1. - smoothstep(b - s, b + s, y)); }
+      void main(){ float y = (1. - u.y) * 1920., e = 1. - .45 * smoothstep(.25, .55, abs(u.x - .5)); gl_FragColor = vec4(.004, .02, .04, max(max(k.x * band(y, 250., 490., 120.), k.y * band(y, 250., 610., 120.)), k.z * band(y, 1275., 1385., 60.)) * e); }` });
+  shadeS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), shade));
 
   // ---------- HUD ----------
   const hud = new THREE.Scene(), hc = hudCamera(); hud.environment = envMap; hud.environmentIntensity = 0.35; hudLights(hud);
@@ -80,9 +87,10 @@ async function init() {
 
     const wipes = [[8.02, 8.32, 8.4, 8.78, 1], [17.45, 17.72, 17.8, 18.2, -1], [23.55, 23.82, 23.9, 24.35, 1]], w = wipes.find(q => t > q[0] && t < q[3]);
     const va = w ? env(t, w[0], w[1], w[2], w[3]) : 0; veil.uniforms.a.value = va; veil.uniforms.t.value = w ? t - w[0] : 0; veil.uniforms.dir.value = w ? w[4] : 1;
-    const passes = [world]; if (va > 0.001) passes.push([veilS, veilC]); passes.push([hud, hc]);
+    shade.uniforms.k.value.set(Math.max(0.3 * env(t, -1, -0.5, 3.2, 3.6), 0.42 * env(t, 18.4, 18.9, 23.5, 23.8)), Math.max(0.5 * env(t, 3.6, 4.2, 8, 8.3), 0.3 * env(t, 14.3, 14.8, 17.4, 17.7)), Math.max(0.5 * env(t, 5.6, 6, 7.8, 8.05), 0.55 * env(t, 19.1, 19.4, 23.5, 23.8)));
+    const passes = [world, [shadeS, veilC]]; if (va > 0.001) passes.push([veilS, veilC]); passes.push([hud, hc]);
     const ctx = stage.draw(passes, t, { bloom: 0.15, exposure: 1, fade: 1 - 0.4 * prog(t, 29.7, 30) });
-    note(ctx, 'Based on fossil scales. Early sharks looked different.', 540, 1362, 36, env(t, 5.6, 6, 7.8, 8.05) * 0.9);
+    note(ctx, 'Based on fossil scales. Early sharks looked different.', 540, 1340, 38, env(t, 5.6, 6, 7.8, 8.05) * 0.9);
     captions(ctx, t);
   };
   draw(0);

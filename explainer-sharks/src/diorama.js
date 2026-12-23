@@ -3,7 +3,7 @@
 import { THREE, W, H, PI, TAU, clamp, lerp, prog, eio, esin, eout, eback, env, rng } from './core.js';
 
 const HX = 3.1, HZ = 2.45, BASE = -2.42, RAD = 0.18, FLOOR = -1.85;          // half width, half depth, underside, corner radius, mean seabed
-const ISLE = [1.72, -1.16], SUN = new THREE.Vector3(0.62, 0.74, 0.36).normalize();
+const ISLE = [1.80, -1.22], SUN = new THREE.Vector3(0.62, 0.74, 0.36).normalize();
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- CPU noise ----------
@@ -17,7 +17,7 @@ function groundY(x, z) {
   const sand = FLOOR + (fb2(x * 0.8 + 4, z * 0.8 + 2, 3) - 0.44) * 0.5 + 0.1 * smooth(0.4, -2, z);
   const dx = x - ISLE[0], dz = z - ISLE[1], a = Math.atan2(dz, dx);
   const d = Math.hypot(dx, dz) * (1 + 0.42 * (fb2(Math.cos(a) * 1.3 + 7, Math.sin(a) * 1.3 + 3, 3) - 0.44));
-  const isle = 0.47 - 0.10 * smooth(0, 0.6, d) - 0.36 * smooth(0.55, 1.08, d) - 0.75 * smooth(0.98, 1.22, d) - 2.2 * smooth(1.10, 1.62, d) + (fb2(x * 3.1, z * 3.1, 3) - 0.44) * 0.34 * smooth(0.85, 1.3, d);
+  const isle = 0.47 - 0.10 * smooth(0, 0.6, d) - 0.36 * smooth(0.55, 1.08, d) - 0.75 * smooth(0.98, 1.22, d) - 2.2 * smooth(1.06, 1.44, d) + (fb2(x * 3.1, z * 3.1, 3) - 0.44) * 0.34 * smooth(0.85, 1.3, d);
   return smax(sand, isle, 0.22);
 }
 
@@ -198,8 +198,8 @@ function glass(ring) {
       vec2 rp = texture2D(dN, vec2(s * .35, vP.y * .35) + dT * .012).rg - .5;
       float q = s + vP.y * .42 + rp.x * .05, st = smoothstep(-1.62, -1.56, q) * smoothstep(-.98, -1.04, q) + .7 * smoothstep(-.88, -.84, q) * smoothstep(-.70, -.74, q); // softbox streaks
       vec3 c = vec3(.75,.97,1.) * st * corner * mix(.075, .05, side) * smoothstep(1.9, .2, d);
-      c += studio(r) * (F * .8 + (1. - corner) * .22);
-      c += vec3(.55,1.05,1.) * (1. - corner) * .10;                                       // rounded vertical edges glow
+      c += studio(r) * (F * .8 + (1. - corner) * .10);
+      c += vec3(.55,1.05,1.) * (1. - corner) * .055;                                       // rounded vertical edges glow
       c += vec3(.10,.55,.55) * exp(-d * 5.) * .55 + vec3(.40,1.,.92) * exp(-d * 26.) * .35;
       float lip = smoothstep(.034, .020, d); c += vec3(.95,1.45,1.35) * lip; c -= vec3(.05,.16,.17) * smoothstep(.034,.046,d) * smoothstep(.085,.05,d);
       float near = smoothstep(.3, 1.6, distance(cameraPosition, vP)); gl_FragColor = vec4(max(c, 0.) * near, lip * .6 * near);
@@ -240,7 +240,7 @@ function tree() {
   const N = 13500, A = { aC: new Float32Array(N * 4), aO: new Float32Array(N * 4), aX: new Float32Array(N * 4), aN: new Float32Array(N * 4), aL: new Float32Array(N * 2) };
   const chord = (p, d, s) => { let sum = 0; for (const k of clumps) { const q = p.clone().sub(k.c), R = k.r * s, b = q.dot(d), h = b * b - q.lengthSq() + R * R; if (h <= 0) continue; const w = Math.sqrt(h), a = Math.max(-b - w, 0), e = -b + w; if (e > a) sum += e - a; } return sum; };
   const area = clumps.reduce((s, k) => s + k.r * k.r, 0), UP = V3(0, 1, 0), dir = V3(), p = V3(), nn = V3(), ax = V3(); let i = 0;
-  clumps.forEach((k, ci) => { const m = ci === clumps.length - 1 ? N - i : Math.round(N * k.r * k.r / area), birth = clamp(0.16 * k.c.distanceTo(top) / 1.5 + 0.12 * r(), 0, 0.4);
+  clumps.forEach((k, ci) => { const m = ci === clumps.length - 1 ? N - i : Math.round(N * k.r * k.r / area), birth = clamp(0.10 * k.c.distanceTo(top) / 1.5 + 0.10 * r(), 0, 0.3);
     for (let j = 0; j < m && i < N; j++, i++) {
       const z = 1 - 2 * r(), a = r() * TAU, q = Math.sqrt(1 - z * z); dir.set(q * Math.cos(a), z, q * Math.sin(a)); const rad = k.r * (0.55 + 0.52 * Math.pow(r(), 0.45)) * (0.9 + 0.35 * fb2(dir.x * 2.2 + ci * 7, dir.y * 2.2 + dir.z * 1.7, 2));
       p.copy(dir).multiplyScalar(rad); p.y *= 0.86; A.aC.set([k.c.x, k.c.y, k.c.z, birth], i * 4); A.aO.set([p.x, p.y, p.z, (0.060 + 0.042 * r()) * (rad > k.r * 0.98 ? 0.85 : 1)], i * 4);
@@ -253,7 +253,7 @@ function tree() {
   for (const k in A) lg.setAttribute(k, new THREE.InstancedBufferAttribute(A[k], k === 'aL' ? 2 : 4)); lg.instanceCount = N;
   const leaves = new THREE.Mesh(lg, shader(BEND + /* glsl */`attribute vec4 aC, aO, aX, aN; attribute vec2 aL; varying vec3 vC;
     void main(){
-      float s = eback((uG.z - aC.w) / .6), ph = aX.w * 6.283; vec3 X = aX.xyz, O = normalize(aO.xyz + 1e-4), T = normalize(cross(X, O)); vec3 M = cross(T, X);
+      float s = eback((uG.z - aC.w) / .68), ph = aX.w * 6.283; vec3 X = aX.xyz, O = normalize(aO.xyz + 1e-4), T = normalize(cross(X, O)); vec3 M = cross(T, X);
       float fl = .16 * sin(dT * (3.2 + 2. * aX.w) + ph) + .07 * sin(dT * 1.3 + aC.x * 3.); vec3 Xf = normalize(X + M * fl), Mf = cross(T, Xf);
       vec3 lp = (T * position.x + Xf * (position.y - .15) + Mf * position.z) * aO.w * 1.35 * max(s, 0.);
       vec3 c = grown(aC.xyz); c += vec3(.012, .008, .010) * sin(dT * vec3(1.7,2.1,1.4) + aC.zxy * 5.);
@@ -313,15 +313,15 @@ function backdrop() {
 
 // ---------- the shark's lap ----------
 // lap position: 0 = passing the front glass heading left (toward the camera), +-0.5 = far side heading right
-const LAP = [[22.6, -0.86], [23.7, -0.60], [24.8, -0.40], [25.75, -0.19], [26.55, 0.0], [27.25, 0.17], [28.2, 0.42], [29.2, 0.70], [30.0, 0.885], [31, 1.10]];
+const LAP = [[22.6, -0.86], [23.7, -0.60], [24.8, -0.40], [25.75, -0.19], [26.55, -0.03], [27.25, 0.115], [28.2, 0.365], [29.2, 0.655], [30.0, 0.86], [31, 1.08]];
 const lap = (() => { // monotone cubic through the keys: speed never jumps
   const n = LAP.length, d = [], m = []; for (let i = 0; i < n - 1; i++) d.push((LAP[i + 1][1] - LAP[i][1]) / (LAP[i + 1][0] - LAP[i][0])); m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = 2 * d[i] * d[i - 1] / (d[i] + d[i - 1]);
   return t => { let i = 0; while (i < n - 2 && t > LAP[i + 1][0]) i++; const h = LAP[i + 1][0] - LAP[i][0], k = (t - LAP[i][0]) / h, k2 = k * k, k3 = k2 * k; return (2 * k3 - 3 * k2 + 1) * LAP[i][1] + (k3 - 2 * k2 + k) * h * m[i] + (-2 * k3 + 3 * k2) * LAP[i + 1][1] + (k3 - k2) * h * m[i + 1]; };
 })();
 const proud = t => esin(prog(t, 25.7, 26.5)) * (1 - esin(prog(t, 26.95, 27.9)));
 function sharkPos(t) {
-  const a = lap(t) * TAU, k = proud(t), s = Math.sin(a), c = Math.cos(a), x = -0.62 - 1.48 * s, z = 0.42 + 1.06 * c - s * (c > 0 ? -0.10 * c : -0.34 * c);
-  return V3(x + 0.12 * k, -1.08 + 0.07 * c + 0.05 * Math.sin(a * 2 + 0.6) + 0.04 * Math.sin(t * 1.1) - 0.02 * k, z + 0.24 * k);
+  const a = lap(t) * TAU, k = proud(t), s = Math.sin(a), c = Math.cos(a), x = -1.03 - 1.12 * s - 0.118 * s * c + 0.077 * c, z = 0.51 + 0.832 * c - 0.164 * s + 0.11 * s * c; // fitted: fins clear glass, island and sand by > 0.1
+  return V3(x + 0.12 * k, -1.08 + 0.07 * c + 0.05 * Math.sin(a * 2 + 0.6) + 0.04 * Math.sin(t * 1.1) - 0.065 * k, z + 0.022 * k);
 }
 
 // ---------- fog the guest shark with the block's water, only while it is drawn in this scene ----------
@@ -389,11 +389,11 @@ export function makeDiorama({ envMap, shark }) {
     SUB.ipv.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
 
     // tree: trunk shoots up, crown bursts open behind it, then a small settling sway
-    const g = prog(t, 24.2, 25.3), h = eback(prog(g, 0, 0.72)), wd = eout(prog(g, 0, 0.8)), ring0 = Math.max(0, t - 24.95), wob = t > 24.95 ? Math.exp(-ring0 * 3.2) * Math.sin(ring0 * 11) : 0;
-    U.uG.value.set(Math.max(0.0001, wd * (1 - 0.02 * wob)), Math.max(0.0001, h * (1 + 0.018 * wob)), g < 0.001 ? -1 : prog(g, 0.02, 0.96), 0.022 * wob - 0.05 * Math.sin(PI * prog(g, 0.1, 0.8)));
+    const g = prog(t, 24.2, 25.3), h = eback(esin(prog(g, 0, 0.78))), wd = eout(prog(g, 0, 0.8)), ring0 = Math.max(0, t - 24.95), wob = t > 24.95 ? Math.exp(-ring0 * 3.2) * Math.sin(ring0 * 11) : 0;
+    U.uG.value.set(Math.max(0.0001, wd * (1 - 0.02 * wob)), Math.max(0.0001, h * (1 + 0.018 * wob)), g < 0.001 ? -1 : Math.pow(prog(g, 0, 0.94), 0.72), 0.022 * wob - 0.05 * Math.sin(PI * prog(g, 0.1, 0.8)));
     const cg = eout(prog(g, 0.25, 0.95)); U.dGrow.value = cg; U.dCrown.value.set(ISLE[0] + CROWN.x, TREE_Y + CROWN.y * h, ISLE[1] + CROWN.z); U.dCrownR.value.copy(CROWN_R).multiplyScalar(Math.max(0.05, cg));
 
-    const s = pose(t), big = 0.58 * (1 + 0.21 * push + 0.10 * esin(prog(t, 28.9, 29.9))); mount.position.copy(s.p); mount.rotation.set(0, s.yaw, 0); mount.scale.setScalar(big);
+    const s = pose(t), big = 0.58 * (1 + 0.24 * push + 0.10 * esin(prog(t, 28.9, 29.9))); mount.position.copy(s.p); mount.rotation.set(0, s.yaw, 0); mount.scale.setScalar(big);
     U.dShark.value.set(s.p.x, s.p.y, s.p.z, s.yaw);
     if (shark) { if (shark.group.parent !== mount) mount.add(shark.group); shark.group.position.set(0, 0, 0); shark.group.rotation.set(0, 0, s.pitch); shark.group.scale.setScalar(1); const glad = t > 25.6 && t < 27.9; shark.setMood(glad ? 'happy' : 'awake', t, glad ? { from: 25.6, to: 27.9 } : t < 26 ? { to: 25.6 } : { from: 27.9 }); shark.update(t, { swim: clamp(0.65 + 0.22 * s.speed, 0.6, 1.25), turn: s.turn, jaw: 0, caustics: 1.3 }); submerge(shark.group, scene, camera, seen); }
 

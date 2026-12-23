@@ -136,7 +136,7 @@ vec3 mossCol(float a, float b){ return mix(vec3(.018,.050,.010), vec3(.135,.245,
 
 // ---------- ground ----------
 const PATCH = []; // moss patch centres: x, z, r, delay  (filled below, also sent to the shader)
-{ const r = rng(5); const at = [[-0.20, -1.10, 0.23, 0], [0.33, -1.55, 0.25, 0.14], [-0.40, -2.2, 0.32, 0.26], [0.05, -1.95, 0.15, 0.3], [0.47, -2.9, 0.36, 0.38], [-0.12, -3.4, 0.4, 0.46], [0.16, -1.0, 0.10, 0.34], [-0.75, -1.65, 0.2, 0.42]]; for (const p of at) PATCH.push([p[0] + (r() - 0.5) * 0.02, p[1], p[2], p[3]]); }
+{ const r = rng(5); const at = [[-0.20, -1.10, 0.23, 0], [0.33, -1.55, 0.25, 0.14], [-0.40, -2.2, 0.32, 0.26], [0.05, -1.95, 0.15, 0.3], [0.47, -2.9, 0.36, 0.38], [-0.12, -3.4, 0.4, 0.46], [-0.75, -1.65, 0.2, 0.42]]; for (const p of at) PATCH.push([p[0] + (r() - 0.5) * 0.02, p[1], p[2], p[3]]); }
 const GROUND = {
   head: WET + `uniform sampler2D uS; uniform vec4 uP[${PATCH.length}]; vec2 gGrad;`,
   color: /* glsl */`
@@ -158,13 +158,14 @@ const GROUND = {
     // moss: patches spreading from their centres, then a wide green carpet in the age of trees
     float m = 0.; for (int i = 0; i < ${PATCH.length}; i++) { float r = length(wp.xz - uP[i].xy) / uP[i].z, k = clamp((uMoss - uP[i].w) / .5, 0., 1.); m = max(m, k * 1.25 - r); }
     float edge = .9 * (fine - .5) + .9 * (tg(wp.xz * 7.) - .5), slope = i2w(normalize(vNormal)).y; edge += .7 * smoothstep(.95, .55, slope) * -1.;
-    gMoss = smoothstep(-.02, .22, m + edge - .12) * step(.001, uMoss);
+    gMoss = smoothstep(-.02, .22, m + edge - .12) * step(.001, uMoss) * smoothstep(.005, .045, wp.y);
     float carpet = smoothstep(.40, .60, .55 * tf(wp.xz * .8 + 11.) + .45 * tg(wp.xz * 3.1) + .50 * (uGreen - .62) + .34 * (fine - .5)) * smoothstep(.02, .10, wp.y) * smoothstep(.45, .8, slope + .5 * (fine - .5)) * smoothstep(0., .25, uGreen);
     gMoss = max(gMoss, carpet * .92);
     vec4 n34 = texture2D(uN, wp.xz * 34. * .125); float mt = .55 * n34.r + .3 * nh.r + .25 * nf.g;
     diffuseColor.rgb = mix(g, mossCol(mt, big) * .85, gMoss);
     gWet *= 1. - gMoss;
     gGrad = mix(s1.xy * vec2(1.05, 1.5) * .20 * ck, s2.yx * 9.5 * .032 * near, grav) + nf.ba * 5.5 * .016 + nh.ab * 23. * .0036 * near;
+    gGrad *= smoothstep(.30, .80, slope); gWet *= mix(.35, 1., smoothstep(.40, .80, slope)); // steep faces would only show stretched streaks
     gGrad = mix(gGrad, n34.ba * .6 * near + nf.ba * .25, gMoss * .8);
   `,
   spec: 'material.specularShininess = mix(9., 130., gWet); material.specularStrength = (1. - gMoss) * smoothstep(-.03, .0, vWP.y) * mix(.6, 1.15, gWet);',
@@ -279,7 +280,8 @@ function buildWater(scene) {
     plane.set(V3(0, 1, 0), -0.0).applyMatrix4(cam2.matrixWorldInverse); cp.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
     const e = cam2.projectionMatrix.elements; qv.set((Math.sign(cp.x) + e[8]) / e[0], (Math.sign(cp.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); cp.multiplyScalar(2 / cp.dot(qv)); e[2] = cp.x; e[6] = cp.y; e[10] = cp.z + 1; e[14] = cp.w; cam2.projectionMatrixInverse.copy(cam2.projectionMatrix).invert();
     const old = R.getRenderTarget(), au = R.shadowMap.autoUpdate, ca = R.getClearAlpha(); R.getClearColor(clr); R.shadowMap.autoUpdate = false; mesh.visible = false;
-    R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(true, true, true); R.render(sc, cam2);
+    R.setRenderTarget(rt); R.setClearColor(0, 0); R.state.buffers.depth.setMask(true); R.state.buffers.color.setMask(true); // the sky leaves depth writes off, which would skip this clear and keep last frame's depth
+    R.clear(true, true, true); R.render(sc, cam2);
     R.setRenderTarget(old); R.setClearColor(clr, ca); R.shadowMap.autoUpdate = au; mesh.visible = true; busy = false;
   };
   return mesh;
@@ -374,13 +376,13 @@ function forestMaterial(un) {
 // x, z, height scale (1 = 3 m): chosen for the closing frame, with a clear lane towards the Sun
 const HEROES = [[-1.5, -3.5, 1.16], [1.55, -4.7, 1.24], [2.75, -7.0, 1.3], [-2.75, -7.2, 1.2], [0.5, -8.2, 1.12], [-1.05, -10.4, 1.16], [3.3, -10.8, 1.32], [1.75, -11.8, 1.3], [-3.6, -11.4, 1.25], [0.45, -14.5, 1.25]];
 function forest() {
-  const r = rng(23), un = { uTT: { value: 0 } }, mat = forestMaterial(un), list = HEROES.map(([x, z, s], i) => ({ x, z, s, g: i % 3, d: 0.02 + i * 0.045, dy: 0 }));
+  const r = rng(23), un = { uTT: { value: 0 } }, mat = forestMaterial(un), list = HEROES.map(([x, z, s], i) => ({ x, z, s, g: i % 3, d: clamp(0.46 + z * 0.028, 0.09, 0.44) }));
   let guard = 0;
   while (list.length < 118 && guard++ < 6000) {
     const d = 13 + 46 * Math.pow(r(), 1.15), z = 2 - d, x = (r() * 2 - 1) * (2 + d * 0.38), L = shore(x, z); if (L < 0.8 || groundY(x, z) < 0.06) continue;
     if (Math.abs(x / d + 0.15) < 0.035 && d > 20) continue; // the lane under the Sun
     if (list.some(o => Math.hypot(o.x - x, o.z - z) < 0.95 + d * 0.01)) continue;
-    list.push({ x, z, s: 0.8 + 0.5 * r(), g: 3 + (list.length % 3), d: 0.20 + 0.42 * clamp((d - 10) / 46) + 0.09 * r() });
+    list.push({ x, z, s: 0.8 + 0.5 * r(), g: 3 + (list.length % 3), d: 0.07 + 0.40 * clamp((d - 12) / 46) + 0.09 * r() });
   }
   const meshes = [], o = new THREE.Object3D();
   for (let g = 0; g < 6; g++) {
@@ -414,10 +416,10 @@ function cushionGeometry(seed) {
 }
 function moss() {
   const r = rng(61), mat = hazy(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), { key: 'cushion',
-    color: 'float cb = diffuseColor.r, cv = tg(vWP.xz * 3.); diffuseColor.rgb = mix(vec3(.012,.045,.008), mix(vec3(.095,.25,.030), vec3(.27,.39,.055), smoothstep(.35,.65,cv)), clamp(cb, 0., 1.2));',
+    color: 'float cb = diffuseColor.r, cv = tg(vWP.xz * 3.); diffuseColor.rgb = mix(vec3(.012,.045,.008), mix(vec3(.100,.205,.034), vec3(.29,.345,.072), smoothstep(.35,.65,cv)), clamp(cb, 0., 1.2));',
     post: 'gl_FragColor.rgb += diffuseColor.rgb * (vec3(.26,.30,.10) + vec3(.9,.72,.25) * pow(max(dot(normalize(vWP - cameraPosition), uSun), 0.), 6.));' });
   const items = [];
-  PATCH.forEach(([px, pz, pr, delay], pi) => { const n = Math.round(6 + pr * 34); for (let i = 0; i < n; i++) { for (let k = 0; k < 20; k++) { const q = Math.sqrt((i + 0.4) / n) * 0.95, a = i * 2.39996 + pi + r() * 0.7, x = px + Math.cos(a) * q * pr, z = pz + Math.sin(a) * q * pr, s = (0.034 + 0.040 * r()) * (1.15 - 0.45 * q); if (groundY(x, z) < 0.035) continue; items.push({ x, z, s, d: delay + 0.36 * q + 0.05 * r() }); break; } } });
+  PATCH.forEach(([px, pz, pr, delay], pi) => { const n = Math.round(6 + pr * 34); for (let i = 0; i < n; i++) { for (let k = 0; k < 20; k++) { const q = Math.sqrt((i + 0.4) / n) * 0.95, a = i * 2.39996 + pi + r() * 0.7, x = px + Math.cos(a) * q * pr, z = pz + Math.sin(a) * q * pr, s = (0.034 + 0.040 * r()) * (1.15 - 0.45 * q); const hy = groundY(x, z); if (hy < 0.035 || Math.hypot(groundY(x + 0.03, z) - hy, groundY(x, z + 0.03) - hy) > 0.03) continue; items.push({ x, z, s, d: delay + 0.36 * q + 0.05 * r() }); break; } } });
   const o = new THREE.Object3D(), nr = V3(), up = V3(0, 1, 0), sets = [0, 1].map(v => items.filter((_, i) => i % 2 === v));
   const meshes = sets.map((set, v) => { const m = new THREE.InstancedMesh(cushionGeometry(3 + v * 5), mat, set.length); m.frustumCulled = false; m.castShadow = m.receiveShadow = true;
     for (const q of set) { const e = 0.03, gx = groundY(q.x + e, q.z) - groundY(q.x - e, q.z), gz = groundY(q.x, q.z + e) - groundY(q.x, q.z - e); nr.set(-gx * 0.6, 2 * e, -gz * 0.6).normalize(); q.q = new THREE.Quaternion().setFromUnitVectors(up, nr).multiply(new THREE.Quaternion().setFromAxisAngle(up, r() * TAU)); q.y = groundY(q.x, q.z) - 0.004; q.h = 0.85 + 0.5 * r(); } return m; });
@@ -464,18 +466,18 @@ export function makeLand({ envMap } = {}) {
   for (const l of [key, hemi]) l.layers.enable(1);
 
   // camera keys: x, y, z, screen y of the horizon, yaw. Moves are summed deltas, so overlapping eases stay smooth.
-  const KEYS = [[-0.35, 0.34, 6.3, 905, 0.02], [0.02, 1.12, 2.3, 800, 0.0], [0.05, 0.66, 0.02, 500, -0.01], [0.02, 0.60, -0.10, 480, -0.015], [0, 2.2, 4.1, 870, 0.0], [0, 2.35, 4.45, 885, 0.0]];
-  const MOVES = [[8.1, 11.7, eout], [11.35, 13.15, esin], [12.9, 14.5, esin], [14.05, 16.7, eio], [16.2, 18.4, esin]];
+  const KEYS = [[-0.35, 0.34, 6.3, 905, 0.02], [0.02, 1.12, 2.3, 800, 0.0], [0.05, 0.53, 0.06, 632, -0.01], [0.02, 0.49, -0.06, 622, -0.015], [0, 2.2, 4.1, 870, 0.0], [0, 2.35, 4.45, 885, 0.0]];
+  const MOVES = [[8.1, 11.7, eout], [11.35, 13.15, esin], [12.9, 14.5, esin], [14.02, 15.85, esin], [16.2, 18.4, esin]];
   function update(t) {
     const k = KEYS[0].slice(); MOVES.forEach(([a, b, f], i) => { const e = f(prog(t, a, b)); for (let j = 0; j < 5; j++) k[j] += (KEYS[i + 1][j] - KEYS[i][j]) * e; });
-    const era = esin(prog(t, 14.1, 16.3)), mk = prog(t, TL.moss[0] - 0.1, TL.moss[1] + 0.45);
+    const era = esin(prog(t, 14.1, 16.3)), mk = prog(t, TL.moss[0] - 0.15, TL.moss[1] + 0.3);
     U.uT.value = t; U.uEra.value = era; U.uMoss.value = mk; U.uGreen.value = esin(prog(t, 14.2, 16.6)); U.uCloud.value = t + 26 * esin(prog(t, 14.1, 16.9)); // clouds race while the ages pass
     camera.position.set(k[0] + 0.02 * Math.sin(t * 0.9), k[1] + 0.012 * Math.sin(t * 1.3), k[2]); camera.rotation.order = 'YXZ'; camera.rotation.set(Math.atan((k[3] - H / 2) / F), k[4] + 0.004 * Math.sin(t * 0.6), 0.004 * Math.sin(t * 0.8)); camera.updateMatrixWorld();
     // shadow box follows the shot: tight for the rocks, wide for the forest
     const wide = eio(prog(t, 14.1, 15.2)), sc = key.shadow.camera, S = lerp(4.6, 11, wide); Object.assign(sc, { left: -S, right: S, top: S * 1.05, bottom: -S * 1.05, near: 1, far: 70 }); sc.updateProjectionMatrix();
     key.target.position.set(0, 0, lerp(-1.6, -6.2, wide)); key.position.set(-15, lerp(11.5, 13.5, wide), key.target.position.z - 22);
     key.color.setRGB(1, lerp(0.66, 0.78, era), lerp(0.40, 0.42, era)); key.intensity = lerp(6.2, 6.4, era);
-    hemi.color.setRGB(lerp(0.62, 0.62, era), lerp(0.66, 0.78, era), lerp(0.76, 0.52, era)); hemi.groundColor.setRGB(0.2, lerp(0.15, 0.2, era), 0.12); hemi.intensity = 1.35;
+    hemi.color.setRGB(lerp(0.62, 0.62, era), lerp(0.66, 0.78, era), lerp(0.76, 0.52, era)); hemi.groundColor.setRGB(0.2, lerp(0.15, 0.2, era), 0.12); hemi.intensity = 1.35 + 0.75 * esin(prog(t, 11.6, 13)) * (1 - 0.7 * era); // open up the shadows for the close-up
     M.update(t, mk); F1.update(t); SH.forEach(m => { m.material.uniforms.uA.value = m.userData.a * lerp(0.0, 0.62, era); m.visible = era > 0; });
   }
   update(8.3);
