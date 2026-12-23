@@ -62,7 +62,7 @@ async function init() {
       // the arms scene: three arms hold their finds in their suckers and a crab rides on a fourth
       octo.group.updateMatrixWorld(true); const held = t >= 17.4 && t < 22.7;
       Object.entries(sea.props).forEach(([k, g], i) => { const h = HOLD[k]; g.position.copy(home[k]); g.scale.setScalar(1); if (!held || !h) return; octo.armPoint(h[0], h[1], tip); octo.group.localToWorld(tip); g.position.copy(tip).add(tmp.set(0, h[3], h[4])); g.scale.setScalar(h[2] * (1 + 0.14 * Math.sin(PI * prog(t, h[5], h[5] + 0.45)))); });
-      sea.focus.copy(octo.group.position); sea.update(t); world = [sea.scene, cam];
+      sea.focus.copy(octo.group.position); sea.update(t); sea.front.visible = false; world = [sea.scene, cam];
     }
     heads.forEach(h => h.update(t));
     const n = 500 * eout(prog(t, ...TL.neurons)); sc(cN.group, pop(t, 13.2, 17.55) * (1 + 0.12 * Math.sin(PI * prog(t, 14.5, 14.85)))); cN.set(Math.round(n)); sc(mil, pop(t, 13.3, 17.55)); sc(two, pop(t, 15.5, 17.5));
