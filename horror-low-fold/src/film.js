@@ -14,7 +14,7 @@ export function subtitles(ctx, ch, t) {
     const s = l.subs[i], last = i === l.subs.length - 1, a = Math.min(i ? 1 : prog(t, s[0] - 0.06, s[0] + 0.1), last ? 1 - prog(t, l.t1 + 0.15, l.t1 + 0.35) : 1);
     ctx.save(); ctx.font = FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const rows = []; let cur = ''; for (const w of s[2].split(' ')) { if (cur && ctx.measureText(`${cur} ${w}`).width > MAXW) { rows.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w; } rows.push(cur);
-    ctx.globalAlpha = a * 0.94; ctx.fillStyle = '#F1EEE6'; ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 9; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 5;
+    ctx.globalAlpha = a * 0.94; ctx.fillStyle = '#F1EEE6'; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 7; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 5;
     rows.forEach((r, j) => { const y = Y + (j - rows.length + 1) * 48; ctx.strokeText(r, W / 2, y); ctx.fillText(r, W / 2, y); }); ctx.restore(); return;
   }
 }
