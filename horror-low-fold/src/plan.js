@@ -45,7 +45,7 @@ export function mirrorNormal(m) { const p = v(m.p), a = v(m.from || SEAT_EYE).su
 export const SCANNER_H = 1.45; // height of the scanner's laser above the floor it stands on
 export const SCANS = { // scanner floor position, and where IT stands in that scan (null: nothing there)
   hall: { p: [0.35, Y0, 1.6], it: null }, kitchen: { n: 6, p: [-3.0, Y0, -2.2], it: 'falseRoom' }, parlour: { p: [3.0, Y0, 0.9], it: null }, front: { p: [0.6, Y1, 2.2], it: null },
-  back: { n: 19, p: [3.1, Y1, -1.0], it: 'corner' }, landing: { n: 24, p: [0.5, Y1, -0.3], it: 'window' }, stairs: { n: 27, p: [-0.35, Y0, 0.9], it: 'stairs' }, slow: { n: 31, p: [3.2, Y0, 0.3], it: 'parlourDoor' },
+  back: { n: 19, p: [3.1, Y1, -1.0], it: 'corner' }, landing: { n: 24, p: [0.5, Y1, -0.3], it: 'window' }, stairs: { n: 27, p: [-0.35, Y0, -0.5], it: 'stairs' }, slow: { n: 31, p: [3.2, Y0, 0.3], it: 'parlourDoor' },
 };
 export const IT_AT = { // feet position, yaw (0 faces +z), pose name in it.js
   corner: { p: [1.5, Y1, 0.18], yaw: 2.2, pose: 'stand' }, window: { p: [0.25, Y1, -4.65], yaw: 0, pose: 'stand' }, stairs: { p: [-0.6, 1.4, -2.65], yaw: 0, pose: 'stairs' },
