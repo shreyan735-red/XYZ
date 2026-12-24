@@ -22,7 +22,7 @@ async function init() {
     const inFruit = t < 3.3 || (t >= 7.7 && t < 18.9), w = inFruit ? fruit : garden; w.update(t);
     sc(yes, 1.6 * pop(t, 1.12, 3.2)); yes.rotation.y = 0.5 * Math.sin(t * 2.2); sc(no, 1.6 * pop(t, 2.5, 3.2)); no.rotation.y = 0.5 * Math.sin(t * 2.2 + 1);
     sc(many, pop(t, 22.6, 24.15));
-    f.draw([w.scene, w.camera], t, { sh: [0.26, 0, 0.42 * env(t, 22.5, 22.8, 23.9, 24.15)] });
+    f.draw([w.scene, w.camera], t, { sh: [0.26 + 0.42 * Math.max(env(t, 21.7, 22, 23.9, 24.2), env(t, 24.5, 24.8, 26, 26.5)), 0, 0.42 * env(t, 22.5, 22.8, 23.9, 24.15)] });
   };
   draw(0);
 }

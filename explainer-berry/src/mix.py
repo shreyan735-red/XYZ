@@ -159,7 +159,7 @@ for m, p in ((60, -0.4), (65, 0), (69, 0.4)): place(wet, pizz(m, 0.8), END + 3.0
 place(dry, bass(41, 0.7), END + 3.05 * q, 0.4); place(wet, clap(), END + 3.05 * q, 0.28)
 
 stop = curve([(0, 1), (CU['no'][0] - 0.03, 1), (CU['no'][0] + 0.03, 0.12), (CU['no'][1] + 0.05, 0.12), (CU['no'][1] + 0.12, 1), (DUR, 1)])   # the band stops dead for the 'nope'
-music = hp(reverb(wet, 1.1, 0.24) + dry, 38) * stop * curve([(0, 1.15), (T_STRAW, 1.15), (T_STRAW + 0.1, 1.3), (T_MACRO, 1.3), (T_MACRO + 0.1, 1.2), (T_SALAD, 1.15), (DUR, 1.15)])
+music = hp(reverb(wet, 1.1, 0.24) + dry, 38) * stop * curve([(0, 1.15), (T_STRAW, 1.15), (T_STRAW + 0.1, 0.8), (T_MACRO, 0.8), (T_MACRO + 0.1, 1.2), (T_SALAD, 1.15), (DUR, 1.15)])
 
 # ================= SFX =================
 sfx, hits = bus(), bus()   # hits = the salad pour, which pushes the music down
@@ -181,11 +181,12 @@ def wah(m0, m1, d):   # low cartoon voice without words: pitch slides, the mouth
     return sum(np.sin(h * ph) / h ** 0.6 * np.exp(-((h * f - mouth) / 260) ** 2) for h in range(1, 14)) * edges(st, d, 0.02, 0.07) + 0.4 * np.sin(ph) * edges(st, d, 0.02, 0.07)
 a, z = CU['no']; place(sfx, wah(51, 50, 0.16), a, 0.50); place(sfx, wah(46, 41, max(0.3, z - a + 0.12)), a + 0.2, 0.58)
 
+LAND = 0.26   # a fruit falls this long after its cue before it touches down (fruit.js)
 slicing(CU['slice'][0], 1.0); place(sfx, squish(0.5, 0.8, 17), CU['slice'][0] + 0.55 * (CU['slice'][1] - CU['slice'][0]), 0.22, 0.2)
 a, z = CU['grapes']
-for j in range(5): place(sfx, plop(rng.uniform(560, 760), 0.09, 0.15), a + (z - a) * j / 5 + 0.02 * rng.random(), 0.36, -0.6 + 0.3 * j)
-place(sfx, plop(400, 0.15, 0.5), CU['tomato'][0] + 0.04, 0.55, -0.2); place(sfx, plop(520, 0.08, 0), CU['tomato'][0] + 0.26, 0.2, -0.1)
-place(sfx, plop(215, 0.26, 1.3), CU['melon'][0] + 0.05, 0.75, 0.15); place(sfx, knock(150, 22), CU['melon'][0] + 0.05, 0.4, 0.15); place(sfx, bubble(380, 0.1), CU['melon'][0] + 0.38, 0.24, 0.3)
+for j in range(5): place(sfx, plop(rng.uniform(560, 760), 0.09, 0.15), a + LAND + 0.065 * j + 0.02 * rng.random(), 0.50, -0.6 + 0.3 * j)
+place(sfx, plop(400, 0.15, 0.5), CU['tomato'][0] + LAND, 0.55, -0.2); place(sfx, plop(520, 0.08, 0), CU['tomato'][0] + LAND + 0.3, 0.2, -0.1)
+place(sfx, plop(215, 0.26, 1.3), CU['melon'][0] + LAND, 0.75, 0.15); place(sfx, knock(150, 22), CU['melon'][0] + LAND, 0.4, 0.15); place(sfx, bubble(380, 0.1), CU['melon'][0] + LAND + 0.3, 0.24, 0.3)
 slicing(CU['cut'][0], 0.75, 1.25); place(sfx, squish(0.6, 1.0, 14), CU['cut'][0] + 0.5, 0.2, -0.2)
 
 # seed count: ticks follow the eased cue, a small bell when it lands
@@ -194,7 +195,7 @@ def tick(f):
 a, z = CU['count']; last = 0
 for j in range(1, 33):
     t = when(j / 32, a, z)
-    if t - last > 0.028: place(sfx, tick(1250 * (1.12 if j % 2 else 1) + 16 * j), t, 0.30, 0.3 * (-1) ** j); last = t
+    if t - last > 0.028: place(sfx, tick(1250 * (1.12 if j % 2 else 1) + 16 * j), t, 0.40, 0.3 * (-1) ** j); last = t
 place(sfx, bell(82, 1.1, 1.2), z, 0.16)
 t = CU['nut'][0]; place(sfx, knock(620, 30), t, 0.55, 0.1); place(sfx, bubble(480, 0.07), t + 0.015, 0.35, 0.1)
 
@@ -210,16 +211,16 @@ for t, g in ((a + 0.12, 1.0), (a + 0.5, 0.75), (a + 0.95, 0.6), (z - 0.1, 0.45))
 
 def pop(k):
     _, st = seg(0.1); return sweep(420 + 40 * (k % 5) + 480 * np.exp(-st * 70)) * np.exp(-st * 45) * edges(st, 0.1, 0.003, 0.03)
-for k, t in enumerate(w[1] for h in TL['headlines'] for l in h['lines'] for w in l if w[1] >= 0): place(sfx, pop(k), t, 0.42)
+for k, t in enumerate(w[1] for h in TL['headlines'] for l in h['lines'] for w in l if w[1] >= 0): place(sfx, pop(k), t, 0.45)
 
 def whoosh(dur):
     n, st = seg(dur); k = st / dur; x = noise(n); out = np.zeros(n)
     for i, (lo, hi) in enumerate([(180, 450), (450, 1000), (1000, 2200), (2200, 4500)]): out += (1 - 0.13 * i) * bp(x, lo, hi) * np.clip(1 - np.abs(np.sin(np.pi * k) * 2.6 - i), 0, 1)
     return out * np.sin(np.pi * k) ** 2
 for t in TL['wipes']:   # loudest as the wipe crosses the middle
-    w = whoosh(0.7); p = (np.linspace(-0.7, 0.7, len(w)) + 1) * np.pi / 4; place(sfx, np.stack([w * np.cos(p), w * np.sin(p)]), t - 0.35, 0.60)
+    w = lp(whoosh(0.7), 3200); p = (np.linspace(-0.7, 0.7, len(w)) + 1) * np.pi / 4; place(sfx, np.stack([w * np.cos(p), w * np.sin(p)]), t - 0.35, 1.5)
 
-for k, m in enumerate([77, 81, 84, 89]): place(sfx, bell(m, 1.3, 0.9), TL['chime'] + k * 0.08, 0.20, -0.45 + 0.3 * k)
+for k, m in enumerate([77, 81, 84, 89]): place(sfx, bell(m, 1.3, 0.9), TL['chime'] + k * 0.08, 0.27, -0.45 + 0.3 * k)
 sfx, hits = reverb(sfx, 0.9, 0.14), reverb(hits, 0.9, 0.14)
 
 # ================= VO + mix =================

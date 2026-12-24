@@ -150,14 +150,14 @@ vec3 shade(vec3 P, vec3 W, vec3 N, vec3 T, vec3 alb, float s, float ao){ // view
 const FRAG = /* glsl */`
 #include <common>
 #include <fog_pars_fragment>
-varying vec3 vC; void main(){ gl_FragColor = vec4(vC, 1.); 
+centroid varying vec3 vC; void main(){ gl_FragColor = vec4(vC, 1.); 
 #include <fog_fragment>
 }`;
 const TUFT = /* glsl */`
-attribute vec3 iP, iN, iG, iC; attribute vec4 iS; attribute float iA; varying vec3 vC;
+attribute vec3 iP, iN, iG, iC; attribute vec4 iS; attribute float iA, iO; centroid varying vec3 vC;
 float hq(float n){ return fract(sin(n) * 43758.5453); }
 void main(){
-  float s = position.y, b = position.z, sd = iS.x * 61.7 + b * 7.31; vec3 N = normalize(iN), G = normalize(iG - N * dot(iG, N)), B = cross(N, G);
+  float s = position.y, b = position.z, sd = iS.x * 61.7 + b * 7.31; vec3 N = normalize(iN), G = normalize(iG - N * dot(iG, N) + vec3(1e-5, -2e-5, 1e-5)), B = cross(N, G);
   float a = hq(sd) * 6.2832, r = sqrt(hq(sd + 1.7)) * iS.z, L = iS.y * (.72 + .5 * hq(sd + 3.1)), j = (hq(sd + 4.3) - .5) * .8, lift = iS.w * (.75 + .5 * hq(sd + 5.9)); vec2 o = vec2(cos(a), sin(a)) * r;
   vec3 g = normalize(G + B * j), d0 = normalize(N * lift + g * (1. - lift)), d1 = g * .5 - N * .34 * lift - B * (j * .5 + o.x / max(L, .02) * .5) - G * (o.y / max(L, .02) * .3);
   vec3 p = iP + B * o.x + G * o.y - N * .012 + L * (d0 * s + d1 * s * s), T = normalize(d0 + 2. * s * d1);
@@ -168,12 +168,12 @@ void main(){
   p = (inverse(modelViewMatrix) * mv).xyz; if (p.y < .004) { p.y = .004; mv = modelViewMatrix * vec4(p, 1.); }
   float br = .82 + .36 * hq(sd + 8.8); vec3 alb = iC * mix(.42, 1.28, s) * br; alb = mix(alb, alb * vec3(1.12, 1.06, .98) + .03, step(.86, hq(sd + 9.7)) * s);
   vec3 N2 = normalize(Nv + Tv * .12 + S * position.x * .22);
-  vC = shade(mv.xyz, (modelMatrix * vec4(iP + N * (iS.y * .55 + .02), 1.)).xyz, N2, Tv, alb, s, fract(iS.x) >= 0. ? mix(.5, 1., s) * AO : 1.);
+  vC = shade(mv.xyz, (modelMatrix * vec4(iP + N * (iS.y * .55 + .02), 1.)).xyz, N2, Tv, alb, s, mix(.5, 1., s) * iO);
   vec4 mvPosition = mv; gl_Position = projectionMatrix * mv;
   #include <fog_vertex>
-}`.replace('AO', 'vAO').replace('varying vec3 vC;', 'varying vec3 vC; attribute float iO;').replace('vAO', 'iO');
+}`;
 const SKIN = /* glsl */`
-attribute vec4 col; varying vec3 vC;
+attribute vec4 col; centroid varying vec3 vC;
 void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vec3 N = normalize(mat3(modelViewMatrix) * normal); vC = shade(mv.xyz, (modelMatrix * vec4(position + normal * .03, 1.)).xyz, N, normalize(cross(N, vec3(.3, .8, .5))), col.rgb, .3, col.a); vec4 mvPosition = mv; gl_Position = projectionMatrix * mv;
   #include <fog_vertex>
 }`;
@@ -211,8 +211,8 @@ export function makeWombat({ envMap = null, tufts = 17000, fill = 0.55, rim = 1,
   for (let i = 0; i < nc.length; i += 3) { const a = Math.abs(ns.P[i]) - 0.118, b = ns.P[i + 1] + 0.02, k = lerp(0.12, 1, sst(0.6, 1.5, Math.hypot((a * 0.88 + b * 0.47) / 0.06, (-a * 0.47 + b * 0.88) / 0.033))); nc.fill(k, i, i + 3); } ng.setAttribute('color', new THREE.BufferAttribute(nc, 3));
   const nm = new THREE.MeshPhysicalMaterial({ color: '#2B2226', vertexColors: true, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.32, envMap, envMapIntensity: 0.55 });
   nm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest; varying mat3 vNM;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position; vNM = normalMatrix;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vRest; varying mat3 vNM; float nh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
-    float cell(vec3 p){ vec3 i = floor(p), f = fract(p); float d = 1.; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 o = vec3(x, y, z), q = o + .5 + .38 * (vec3(nh(i + o), nh(i + o + 7.), nh(i + o + 13.)) * 2. - 1.) - f; d = min(d, dot(q, q)); } return d; }`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n{ vec3 q = vRest * 58.; float e = .12, h = cell(q); vec3 g = vec3(cell(q + vec3(e, 0., 0.)), cell(q + vec3(0., e, 0.)), cell(q + vec3(0., 0., e))) - h; g = vNM * g / e; normal = normalize(normal - .34 * (g - normal * dot(g, normal))); }`); }; nm.customProgramCacheKey = () => 'wombat-nose';
-  const nose = new THREE.Mesh(ng, nm); nose.position.set(NOSE[0], NOSE[1], NOSE[2] + 0.005); nose.rotation.x = -0.16; nose.receiveShadow = true; head.add(nose);
+    float cell(vec3 p){ vec3 i = floor(p), f = fract(p); float d = 1e-4; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 o = vec3(x, y, z), q = o + .5 + .38 * (vec3(nh(i + o), nh(i + o + 7.), nh(i + o + 13.)) * 2. - 1.) - f; d += exp(-14. * dot(q, q)); } return -log(d) / 14.; }`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n{ vec3 q = vRest * 58.; float e = .12, h = cell(q); vec3 g = vec3(cell(q + vec3(e, 0., 0.)), cell(q + vec3(0., e, 0.)), cell(q + vec3(0., 0., e))) - h; g = vNM * g / e; normal = normalize(normal - .3 * (g - normal * dot(g, normal))); }`); }; nm.customProgramCacheKey = () => 'wombat-nose';
+  const nose = new THREE.Mesh(ng, nm); nose.position.set(NOSE[0], NOSE[1], NOSE[2] + 0.005); nose.rotation.x = -0.16; nose.receiveShadow = true; head.add(nose); const hole = new THREE.MeshBasicMaterial({ color: '#070405' }); for (const e of [1, -1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), hole); m.position.set(e * 0.118, -0.024, 0.052); m.rotation.set(0, e * 0.35, e * 0.49, 'ZYX'); m.scale.set(0.05, 0.024, 0.022); nose.add(m); }
 
   const eg = new THREE.SphereGeometry(1, 36, 26), e0 = eg.attributes.position.array.slice(), en0 = eg.attributes.normal.array.slice(), eyeM = new THREE.MeshPhysicalMaterial({ color: '#120806', roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.08, envMap, envMapIntensity: 0.28 }), glint = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.5, 1.45) });
   const eyes = [1, -1].map(s => { const g = new THREE.Group(); g.position.set(EYE[0] * s, EYE[1], EYE[2]).addScaledVector(v3(EYEN[0] * s, EYEN[1], EYEN[2]), -0.018); g.lookAt(g.position.clone().add(v3(EYEN[0] * s * 0.85, EYEN[1] * 0.6, EYEN[2]))); const m = new THREE.Mesh(eg, eyeM); m.scale.setScalar(ER); g.add(m); const c = [[-0.3, 0.36, 0.2], [0.34, -0.32, 0.1]].map(([x, y, r]) => { const q = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), glint); q.userData = { x, y, r }; g.add(q); return q; }); head.add(g); g.userData = { c, m }; return g; });
@@ -224,7 +224,7 @@ export function makeWombat({ envMap = null, tufts = 17000, fill = 0.55, rim = 1,
     for (let c = 0; c < 3; c++) { const pts = []; for (let i = 0; i < MN; i++) { const k = i / (MN - 1); let q; if (!c) q = [0, lerp(0.71, y0, k), 1.55]; else { const e = c === 1 ? 1 : -1; q = [e * 0.2 * k, y0 - 0.028 * Math.sin(PI * Math.min(k * 1.25, 1)) + (0.012 + 0.06 * smile) * k * k, 1.55 - 0.12 * k * k]; } pts.push(project(headD, q, 5)); }
       for (let i = 0; i < MN; i++) { const a = pts[Math.max(i - 1, 0)], b = pts[Math.min(i + 1, MN - 1)], T = v3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), nn = v3(...gradN(headD, ...pts[i])), B = new V3().crossVectors(T, nn), k = i / (MN - 1), r = 0.0095 * (c ? 1 - 0.75 * k ** 3 : 1);
         for (let j = 0; j < MS; j++, o += 3) { const A = j / MS * TAU, x = Math.cos(A), y = Math.sin(A); for (const [q, w] of [[0, 'x'], [1, 'y'], [2, 'z']]) { n[o + q] = nn[w] * x + B[w] * y; p[o + q] = pts[i][q] + n[o + q] * r + nn[w] * 0.012; } } } }
-    mg.attributes.position.needsUpdate = mg.attributes.normal.needsUpdate = true; const q = project(headD, [0, y0 - 0.06, 1.5], 5), nn = gradN(headD, ...q); oh.visible = open > 0.01; oh.position.set(...q); oh.lookAt(q[0] + nn[0], q[1] + nn[1], q[2] + nn[2]); oh.scale.set(0.066 * open, 0.068 * open, 0.036 * open);
+    mg.attributes.position.needsUpdate = mg.attributes.normal.needsUpdate = true; const q = project(headD, [0, y0 - 0.072, 1.5], 5), nn = gradN(headD, ...q); oh.visible = open > 0.01; oh.position.set(...q); oh.lookAt(q[0] + nn[0], q[1] + nn[1], q[2] + nn[2]); oh.scale.set(0.07 * open, 0.066 * open, 0.036 * open);
   }
 
   const cg = new THREE.SphereGeometry(1, 14, 12); { const p = cg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = (z + 1) / 2; p.setXYZ(i, x * (1 - 0.4 * k * k), y * (0.85 - 0.35 * k) - 0.7 * k * k, z); } cg.computeVertexNormals(); }
@@ -243,11 +243,11 @@ export function makeWombat({ envMap = null, tufts = 17000, fill = 0.55, rim = 1,
     const S0 = 0.62, cyc = ph / S0, c = cyc * TAU, w = walk * (1 - sit), br = Math.sin(t * TAU * 0.42), wg = wig * Math.sin(t * TAU * 2.3), wg2 = wig * Math.sin(t * TAU * 4.6);
     U.uAO.value = 0.55 * sit; rig.scale.set(1 + 0.12 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq);
     // spine
-    const bob = 0.018 * w * Math.cos(c * 2 + 0.6), pP = v3(0.05 * w * Math.sin(c) + 0.075 * wg, lerp(0.75 + bob - 0.025 * w - 0.04 * wig, 0.8, sit) - 0.02 * sniff * (1 - sit), lerp(-0.62, -0.3, sit)), qP = rot(-1.12 * sit + 0.04 * sniff * (1 - sit) + 0.03 * wg2, 0.11 * w * Math.sin(c + 0.5) + 0.2 * wg, -0.075 * w * Math.sin(c + 0.3) - 0.1 * wg);
+    const bob = 0.018 * w * Math.cos(c * 2 + 0.6), pP = v3(0.05 * w * Math.sin(c) + 0.075 * wg, lerp(0.75 + bob - 0.025 * w - 0.04 * wig, 0.8, sit) - 0.02 * sniff * (1 - sit) - 0.05 * Math.sin(PI * sit), lerp(-0.62, -0.3, sit)), qP = rot(-1.12 * sit + 0.04 * sniff * (1 - sit) + 0.03 * wg2, 0.11 * w * Math.sin(c + 0.5) + 0.2 * wg, -0.075 * w * Math.sin(c + 0.3) - 0.1 * wg);
     const qC = rot(-1.04 * sit + (0.1 * sniff) * (1 - sit) - 0.05 * proud, -0.09 * w * Math.sin(c + 0.5) - 0.07 * wg, 0.05 * w * Math.sin(c + 1.4)), qM = qP.clone().slerp(qC, 0.5), step = (p, q, a, b) => p.clone().add(b.clone().sub(a).applyQuaternion(q));
     const pM = step(pP, qP, PIV.pel, PIV.mid), pC = step(pM, qM, PIV.mid, PIV.che); pC.y -= 0.05 * sniff * (1 - sit) + 0.015 * w * Math.cos(c * 2 + 2);
     const tw = sniff * 0.03 * Math.sin(t * TAU * 5.2) * sst(0.6, 1, sniff), nod = 0.035 * w * Math.sin(c * 2 + 1.2);
-    const qH = rot(lerp(0, -0.06, sit) - ly * 0.36 * (1 - 0.7 * sniff) + 0.53 * sniff + tw + nod - 0.14 * proud + 0.012 * br - 0.05 * wow, lx * 0.6 * (1 - 0.35 * sniff) + 0.13 * sniff * Math.sin(t * 1.9) * (1 - Math.abs(lx)), -0.06 * lx + 0.05 * joy * Math.sin(t * 3.1) + 0.02 * w * Math.sin(c)), qN = qC.clone().slerp(qH, 0.5);
+    const qH = rot(lerp(0, -0.06, sit) - ly * 0.36 * (1 - 0.7 * sniff) + 0.49 * sniff + tw + nod - 0.14 * proud + 0.012 * br - 0.05 * wow, lx * 0.6 * (1 - 0.35 * sniff) + 0.13 * sniff * Math.sin(t * 1.9) * (1 - Math.abs(lx)), -0.06 * lx + 0.05 * joy * Math.sin(t * 3.1) + 0.02 * w * Math.sin(c)), qN = qC.clone().slerp(qH, 0.5);
     const pN = step(pC, qC, PIV.che, PIV.nec); pN.y -= 0.06 * sniff * (1 - sit); const pH = step(pN, qN, PIV.nec, PIV.hea); pH.y -= 0.04 * sniff * (1 - sit); pH.z += 0.03 * sniff;
     place(0, PIV.pel, pP, qP); place(1, PIV.mid, pM, qM); place(2, PIV.che, pC, qC); place(3, PIV.nec, pN, qN); place(4, PIV.hea, pH, qH);
     place(5, PIV.tail, step(pP, qP, PIV.pel, PIV.tail), qP.clone().multiply(rot(0.15 * wg2, -0.5 * wg, 0)));
@@ -259,7 +259,7 @@ export function makeWombat({ envMap = null, tufts = 17000, fill = 0.55, rim = 1,
       A.z += z * w; A.y += y * w; const qF = rot(pit * w, 0, 0);
       if (sit > 0) { const g = v3(), sw = Math.sin(t * 1.3 + i) * 0.012;
         if (fr) { g.copy(pC).add(v3(L.s * 0.29, -0.3 + sw - 0.02 * br, 0.66)); qF.slerp(rot(1.0, -0.2 * L.s, 0.12 * L.s), sit); A.lerp(g, sit); A.z += 0.12 * Math.sin(PI * sit); A.y += 0.05 * Math.sin(PI * sit); }
-        else { g.set(L.s * 0.6, 0.225, 0.2); qF.slerp(rot(-1.28 + sw, 0.3 * L.s, 0), sit); A.lerp(g, sit); A.y += 0.06 * Math.sin(PI * sit); } }
+        else { g.set(L.s * 0.6, 0.225, 0.2); qF.slerp(rot(-1.28 + sw, 0.3 * L.s, 0), sit); A.lerp(g, sit); A.y += 0.01 * Math.sin(PI * sit); } }
       const d = A.clone().sub(H), D0 = d.length(); d.divideScalar(D0); let { l1, l2 } = L; const mx = (l1 + l2) * 0.995; if (D0 > mx) { l1 *= D0 / mx; l2 *= D0 / mx; } const D1 = Math.max(D0, Math.abs(l1 - l2) + 0.02), a = (l1 * l1 - l2 * l2 + D1 * D1) / (2 * D1), h = Math.sqrt(Math.max(l1 * l1 - a * a, 0));
       const pole = (fr ? v3(0.25 * L.s, 0, -1) : v3(0.45 * L.s, 0, 1)).applyQuaternion(pq); pole.addScaledVector(d, -pole.dot(d)).normalize(); const K = H.clone().addScaledVector(d, a).addScaledVector(pole, h);
       const q1 = new Q4().setFromUnitVectors(L.d1.clone().applyQuaternion(pq), K.clone().sub(H).normalize()).multiply(pq), q2 = new Q4().setFromUnitVectors(L.d2.clone().applyQuaternion(q1), A.clone().sub(K).normalize()).multiply(q1);
@@ -276,8 +276,8 @@ export function makeWombat({ envMap = null, tufts = 17000, fill = 0.55, rim = 1,
     geo.attributes.position.needsUpdate = geo.attributes.normal.needsUpdate = ib.needsUpdate = true;
 
     // face
-    const b = ((t + 0.9) % 3.4 + 3.4) % 3.4; let lid = b < 0.2 ? 1 - Math.abs(b / 0.1 - 1) : 0; lid = lid * lid * (3 - 2 * lid) * (1 - wow) * (1 - joy); const shut = Math.max(lid, joy, proud * 0.32), arc = joy * 0.62 - lid * 0.22 * (1 - joy) + proud * 0.1, p = eg.attributes.position.array, n = eg.attributes.normal.array, th = lerp(1, 0.3, shut), r = 1 + 0.26 * wow;
-    for (let i = 0; i < p.length; i += 3) { const x = e0[i], y = e0[i + 1], z = e0[i + 2], q = arc * (0.62 - x * x * 1.05); p[i] = x * r * (1 + 0.12 * shut); p[i + 1] = y * th * r + q; p[i + 2] = z * r * lerp(1, 0.75 + 0.25 * Math.sqrt(Math.max(1 - x * x * 0.8, 0)), shut) + 0.16 * shut; const ny = en0[i + 1] / th + 2.1 * arc * x * 0.3, l = Math.hypot(en0[i], ny, en0[i + 2]); n[i] = en0[i] / l; n[i + 1] = ny / l; n[i + 2] = en0[i + 2] / l; }
+    const b = ((t + 0.9) % 3.4 + 3.4) % 3.4; let lid = b < 0.2 ? 1 - Math.abs(b / 0.1 - 1) : 0; lid = lid * lid * (3 - 2 * lid) * (1 - wow) * (1 - joy); const shut = Math.max(lid, joy, proud * 0.32), arc = joy * 0.62 - lid * 0.22 * (1 - joy) + proud * 0.1, p = eg.attributes.position.array, n = eg.attributes.normal.array, th = lerp(1, 0.2, shut), r = 1 + 0.26 * wow;
+    for (let i = 0; i < p.length; i += 3) { const x = e0[i], y = e0[i + 1], z = e0[i + 2], q = arc * (0.62 - x * x * 1.05); p[i] = x * r * (1 + 0.12 * shut); p[i + 1] = y * th * r + q; p[i + 2] = lerp(z * r, z * 0.24 + 0.86 * Math.sqrt(Math.max(1 - x * x * 0.55, 0)), shut); const ny = en0[i + 1] / th + 2.1 * arc * x * 0.3, l = Math.hypot(en0[i], ny, en0[i + 2]); n[i] = en0[i] / l; n[i + 1] = ny / l; n[i + 2] = en0[i + 2] / l; }
     eg.attributes.position.needsUpdate = eg.attributes.normal.needsUpdate = true;
     eyes.forEach(g => g.userData.c.forEach(m => { const { x, y, r: s } = m.userData, X = x + lx * 0.12, Y = y + ly * 0.1, z = Math.sqrt(1 - X * X - Y * Y), k = clamp(1 - shut * 1.5) * ER * s * (1 + 0.25 * wow); m.visible = k > 1e-4; m.position.set(X, Y * (1 - 0.5 * shut), z).multiplyScalar(ER * r * 0.985); m.scale.set(k, k, k * 0.3); }));
     const snf = Math.sin(t * TAU * 5.2) * sniff, idle = pulse(t, 2.3, 0.8, 0.3) * Math.sin(t * TAU * 7); nose.scale.set(1 + 0.035 * snf + 0.02 * idle, 1 - 0.05 * snf - 0.03 * idle, 1); nose.position.y = NOSE[1] + 0.008 * snf + 0.005 * idle; nose.rotation.x = -0.16 - 0.06 * snf;

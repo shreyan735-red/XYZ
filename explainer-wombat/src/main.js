@@ -18,7 +18,7 @@ let draw;
 async function init() {
   const f = await makeFrame({ wipe: WIPE }), { envMap, put, label, hud } = f, wom = makeWombat({ envMap }), bush = makeBush({ envMap }), gut = makeGut({ envMap }); bush.scene.add(wom.group);
   const n = makeNumber({ size: 136, color: C.gold, slots: 3 }); put(n.group, 540, 520); const up = label('UP TO', 40, C.cream, 540, 422), night = label('A NIGHT', 40, C.cream, 540, 618);
-  const stiff = label('STIFF', 50, C.day, 285, 1318), soft = label('STRETCHY', 50, C.year, 780, 1318), phys = label('PHYSICS, 2019', 42, C.cream, 540, 1330), conf = makeConfetti({ count: 150, origin: [540, 1000], seed: 9 }); hud.add(conf.group);
+  const stiff = label('STIFF', 50, C.day, 285, 1318), soft = label('STRETCHY', 50, C.year, 780, 1318), phys = label('PHYSICS, 2019', 42, C.cream, 540, 1384), conf = makeConfetti({ count: 150, origin: [540, 1000], seed: 9 }); hud.add(conf.group);
   draw = t => {
     const inGut = t >= 7.35 && t < 16.8;
     if (inGut) gut.update(t); else {

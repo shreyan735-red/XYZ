@@ -96,7 +96,7 @@ function makeSun() {
     for (let i = 0; i < (o.rain ?? 0); i++) { const s1 = 0.2 + r() * 0.6, phi = PI * s1, top = Math.pow(Math.sin(phi), 0.86) * hgt * (0.94 + 0.08 * r()), len = top * (0.25 + 0.6 * r()), x0 = -Math.cos(phi) * L / 2, z0 = (r() - 0.5) * fat, k = r() * 9, sw = (r() - 0.5) * 0.006;
       thread(s => new THREE.Vector3().copy(pa).lerp(pb, 0.5).addScaledVector(ax, x0 + sw * s * s + 0.0008 * Math.sin(s * 9 + k)).addScaledVector(up, top - len * s).addScaledVector(sd, z0 + (o.lean ?? 0.1) * hgt), 0.0004 + 0.0005 * r(), 0.10 + 0.16 * r(), 0.8); }
   };
-  loop(FEET[0], FEET[1], 0.053, 240, 0.0150, { twist: 1.15, lean: 0.16, rain: 60 });
+  loop(FEET[0], FEET[1], 0.040, 240, 0.0150, { twist: 1.15, lean: 0.16, rain: 60 });
   loop([0.022, 0.268], [0.074, 0.282], 0.021, 40, 0.005, { gain: 0.9, twist: 1.2, lean: 0.3 });
   loop([-0.190, 0.352], [-0.128, 0.340], 0.024, 60, 0.0060, { gain: 0.9, lean: -0.2 });
   loop([-0.098, 0.222], [-0.030, 0.226], 0.0155, 38, 0.0034, { gain: 0.8, lean: 0.35 });
