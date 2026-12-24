@@ -1,0 +1,8 @@
+{
+  "name": "horror-low-fold",
+  "private": true,
+  "description": "LOW FOLD: a narrated 3D horror story, 1920x1080, 24 fps",
+  "scripts": { "chapter": "node src/drive.cjs range" },
+  "dependencies": { "three": "0.170.0", "three-mesh-bvh": "^0.9.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

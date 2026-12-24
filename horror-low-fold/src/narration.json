@@ -1,0 +1,3175 @@
+[
+ {
+  "ch": 0,
+  "title": "Cold open",
+  "dur": 62.7083,
+  "frames": 1505,
+  "lines": [
+   {
+    "id": "0.0",
+    "file": "0_00.flac",
+    "t0": 4.0,
+    "t1": 7.926,
+    "text": "There's one rule when you scan a house. You can't be in the room.",
+    "subs": [
+     [
+      4.0,
+      6.56,
+      "There's one rule when you scan a house."
+     ],
+     [
+      6.56,
+      7.93,
+      "You can't be in the room."
+     ]
+    ]
+   },
+   {
+    "id": "0.1",
+    "file": "0_01.flac",
+    "t0": 8.476,
+    "t1": 22.737,
+    "text": "The scanner sits on a tripod, and it turns, and it measures everything it can see. Three minutes a room. If you walk through while it's running, you come out as a smear. A grey streak across the carpet. We call those ghosts.",
+    "subs": [
+     [
+      8.48,
+      11.61,
+      "The scanner sits on a tripod, and it turns,"
+     ],
+     [
+      11.61,
+      13.97,
+      "and it measures everything it can see."
+     ],
+     [
+      13.97,
+      15.43,
+      "Three minutes a room."
+     ],
+     [
+      15.43,
+      18.9,
+      "If you walk through while it's running, you come out as a smear."
+     ],
+     [
+      18.9,
+      21.22,
+      "A grey streak across the carpet."
+     ],
+     [
+      21.22,
+      22.74,
+      "We call those ghosts."
+     ]
+    ]
+   },
+   {
+    "id": "0.2",
+    "file": "0_02.flac",
+    "t0": 23.287,
+    "t1": 29.976,
+    "text": "I've made hundreds of ghosts. They're always blurred, because people move. Even when they're trying not to.",
+    "subs": [
+     [
+      23.29,
+      25.36,
+      "I've made hundreds of ghosts."
+     ],
+     [
+      25.36,
+      28.07,
+      "They're always blurred, because people move."
+     ],
+     [
+      28.07,
+      29.98,
+      "Even when they're trying not to."
+     ]
+    ]
+   },
+   {
+    "id": "0.3",
+    "file": "0_03.flac",
+    "t0": 31.526,
+    "t1": 39.172,
+    "text": "Last November I scanned a farmhouse called Low Fold. And in the back bedroom, there was something standing in the corner.",
+    "subs": [
+     [
+      31.53,
+      35.64,
+      "Last November I scanned a farmhouse called Low Fold."
+     ],
+     [
+      35.64,
+      39.17,
+      "And in the back bedroom, there was something standing in the corner."
+     ]
+    ]
+   },
+   {
+    "id": "0.4",
+    "file": "0_04.flac",
+    "t0": 41.222,
+    "t1": 42.526,
+    "text": "It wasn't blurred.",
+    "subs": [
+     [
+      41.22,
+      42.53,
+      "It wasn't blurred."
+     ]
+    ]
+   },
+   {
+    "id": "0.5",
+    "file": "0_05.flac",
+    "t0": 45.076,
+    "t1": 52.173,
+    "text": "I only ask one thing. Watch this on your own, and watch it to the end. I'll explain why when we get there.",
+    "subs": [
+     [
+      45.08,
+      46.87,
+      "I only ask one thing."
+     ],
+     [
+      46.87,
+      50.01,
+      "Watch this on your own, and watch it to the end."
+     ],
+     [
+      50.01,
+      52.17,
+      "I'll explain why when we get there."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 1,
+  "title": "The job",
+  "dur": 91.625,
+  "frames": 2199,
+  "lines": [
+   {
+    "id": "1.0",
+    "file": "1_00.flac",
+    "t0": 5.0,
+    "t1": 20.413,
+    "text": "It was a rush job. The owner had died in October. Edith Marrin, eighty-three, no children. The solicitor wanted a floor plan, so the place could go to auction. The clearance people were coming in the morning, so it had to be that night.",
+    "subs": [
+     [
+      5.0,
+      6.53,
+      "It was a rush job."
+     ],
+     [
+      6.53,
+      8.79,
+      "The owner had died in October."
+     ],
+     [
+      8.79,
+      11.93,
+      "Edith Marrin, eighty-three, no children."
+     ],
+     [
+      11.93,
+      16.35,
+      "The solicitor wanted a floor plan, so the place could go to auction."
+     ],
+     [
+      16.35,
+      20.41,
+      "The clearance people were coming in the morning, so it had to be that night."
+     ]
+    ]
+   },
+   {
+    "id": "1.1",
+    "file": "1_01.flac",
+    "t0": 20.963,
+    "t1": 25.875,
+    "text": "The woman on the phone said, \"It's a simple house. You'll be done by nine.\"",
+    "subs": [
+     [
+      20.96,
+      24.38,
+      "The woman on the phone said, \"It's a simple house."
+     ],
+     [
+      24.38,
+      25.87,
+      "You'll be done by nine.\""
+     ]
+    ]
+   },
+   {
+    "id": "1.2",
+    "file": "1_02.flac",
+    "t0": 26.425,
+    "t1": 36.488,
+    "text": "And then, as if she was reading it off a form, \"There's a note on the file. It says, please don't move anything. I expect that's meant for the clearance team.\"",
+    "subs": [
+     [
+      26.42,
+      31.22,
+      "And then, as if she was reading it off a form, \"There's a note on the file."
+     ],
+     [
+      31.22,
+      33.98,
+      "It says, please don't move anything."
+     ],
+     [
+      33.98,
+      36.49,
+      "I expect that's meant for the clearance team.\""
+     ]
+    ]
+   },
+   {
+    "id": "1.3",
+    "file": "1_03.flac",
+    "t0": 37.038,
+    "t1": 40.242,
+    "text": "I said that was fine. I never move anything.",
+    "subs": [
+     [
+      37.04,
+      38.77,
+      "I said that was fine."
+     ],
+     [
+      38.77,
+      40.24,
+      "I never move anything."
+     ]
+    ]
+   },
+   {
+    "id": "1.4",
+    "file": "1_04.flac",
+    "t0": 42.292,
+    "t1": 53.912,
+    "text": "Low Fold is at the end of a lane with grass growing up the middle. No neighbours. The last light you pass is a farm, and by the time you reach the house, that's gone behind the hill.",
+    "subs": [
+     [
+      42.29,
+      46.41,
+      "Low Fold is at the end of a lane with grass growing up the middle."
+     ],
+     [
+      46.41,
+      47.7,
+      "No neighbours."
+     ],
+     [
+      47.7,
+      50.2,
+      "The last light you pass is a farm,"
+     ],
+     [
+      50.2,
+      53.91,
+      "and by the time you reach the house, that's gone behind the hill."
+     ]
+    ]
+   },
+   {
+    "id": "1.5",
+    "file": "1_05.flac",
+    "t0": 54.462,
+    "t1": 60.33,
+    "text": "I got there at twenty to four. In late November, that gives you about half an hour of day.",
+    "subs": [
+     [
+      54.46,
+      56.67,
+      "I got there at twenty to four."
+     ],
+     [
+      56.67,
+      60.33,
+      "In late November, that gives you about half an hour of day."
+     ]
+    ]
+   },
+   {
+    "id": "1.6",
+    "file": "1_06.flac",
+    "t0": 60.88,
+    "t1": 75.577,
+    "text": "It was a plain stone house, two floors. Four windows and a door, the way a child would draw it. The curtains were gone. Not open. Gone. You could see straight in through the front, and straight out of the back, to the field behind.",
+    "subs": [
+     [
+      60.88,
+      63.81,
+      "It was a plain stone house, two floors."
+     ],
+     [
+      63.81,
+      67.31,
+      "Four windows and a door, the way a child would draw it."
+     ],
+     [
+      67.31,
+      68.71,
+      "The curtains were gone."
+     ],
+     [
+      68.71,
+      69.85,
+      "Not open."
+     ],
+     [
+      69.85,
+      70.65,
+      "Gone."
+     ],
+     [
+      70.65,
+      72.71,
+      "You could see straight in through the front,"
+     ],
+     [
+      72.71,
+      75.58,
+      "and straight out of the back, to the field behind."
+     ]
+    ]
+   },
+   {
+    "id": "1.7",
+    "file": "1_07.flac",
+    "t0": 76.127,
+    "t1": 79.44,
+    "text": "I remember thinking, that's helpful. More light.",
+    "subs": [
+     [
+      76.13,
+      78.53,
+      "I remember thinking, that's helpful."
+     ],
+     [
+      78.53,
+      79.44,
+      "More light."
+     ]
+    ]
+   },
+   {
+    "id": "1.8",
+    "file": "1_08.flac",
+    "t0": 79.99,
+    "t1": 87.059,
+    "text": "I got my case out of the van. The key was under a slate, where they'd said it would be. And I let myself in.",
+    "subs": [
+     [
+      79.99,
+      82.18,
+      "I got my case out of the van."
+     ],
+     [
+      82.18,
+      85.66,
+      "The key was under a slate, where they'd said it would be."
+     ],
+     [
+      85.66,
+      87.06,
+      "And I let myself in."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 2,
+  "title": "No doors",
+  "dur": 123.2083,
+  "frames": 2957,
+  "lines": [
+   {
+    "id": "2.0",
+    "file": "2_00.flac",
+    "t0": 3.0,
+    "t1": 13.934,
+    "text": "The first thing I noticed was the sound. An empty house usually sounds shut. This one didn't. I put my case down in the hall, and I heard it in every room at once.",
+    "subs": [
+     [
+      3.0,
+      5.57,
+      "The first thing I noticed was the sound."
+     ],
+     [
+      5.57,
+      8.31,
+      "An empty house usually sounds shut."
+     ],
+     [
+      8.31,
+      9.71,
+      "This one didn't."
+     ],
+     [
+      9.71,
+      13.93,
+      "I put my case down in the hall, and I heard it in every room at once."
+     ]
+    ]
+   },
+   {
+    "id": "2.1",
+    "file": "2_01.flac",
+    "t0": 14.484,
+    "t1": 16.736,
+    "text": "It took me a moment to see why.",
+    "subs": [
+     [
+      14.48,
+      16.74,
+      "It took me a moment to see why."
+     ]
+    ]
+   },
+   {
+    "id": "2.2",
+    "file": "2_02.flac",
+    "t0": 18.286,
+    "t1": 19.782,
+    "text": "There were no doors.",
+    "subs": [
+     [
+      18.29,
+      19.78,
+      "There were no doors."
+     ]
+    ]
+   },
+   {
+    "id": "2.3",
+    "file": "2_03.flac",
+    "t0": 20.332,
+    "t1": 38.543,
+    "text": "The hinges were still there, painted over. But every door inside that house had been taken away. The kitchen. The parlour. Both bedrooms. Even the bathroom. I found them afterwards, out in the barn, stacked against the wall, with a number chalked on each one. The chalk was very old.",
+    "subs": [
+     [
+      20.33,
+      22.93,
+      "The hinges were still there, painted over."
+     ],
+     [
+      22.93,
+      26.42,
+      "But every door inside that house had been taken away."
+     ],
+     [
+      26.42,
+      27.34,
+      "The kitchen."
+     ],
+     [
+      27.34,
+      28.15,
+      "The parlour."
+     ],
+     [
+      28.15,
+      29.35,
+      "Both bedrooms."
+     ],
+     [
+      29.35,
+      30.71,
+      "Even the bathroom."
+     ],
+     [
+      30.71,
+      33.19,
+      "I found them afterwards, out in the barn,"
+     ],
+     [
+      33.19,
+      36.82,
+      "stacked against the wall, with a number chalked on each one."
+     ],
+     [
+      36.82,
+      38.54,
+      "The chalk was very old."
+     ]
+    ]
+   },
+   {
+    "id": "2.4",
+    "file": "2_04.flac",
+    "t0": 39.093,
+    "t1": 41.865,
+    "text": "She'd left herself one. The front door.",
+    "subs": [
+     [
+      39.09,
+      40.77,
+      "She'd left herself one."
+     ],
+     [
+      40.77,
+      41.86,
+      "The front door."
+     ]
+    ]
+   },
+   {
+    "id": "2.5",
+    "file": "2_05.flac",
+    "t0": 43.915,
+    "t1": 46.361,
+    "text": "The second thing was the mirrors.",
+    "subs": [
+     [
+      43.91,
+      46.36,
+      "The second thing was the mirrors."
+     ]
+    ]
+   },
+   {
+    "id": "2.6",
+    "file": "2_06.flac",
+    "t0": 46.911,
+    "t1": 64.123,
+    "text": "There was one at every corner. They weren't hung, the way you'd hang a mirror. They were screwed to the frames, on brackets, turned to odd angles. Shaving mirrors. Dressing table mirrors. A wing mirror off a car. I counted fourteen, and not one of them showed me my own face.",
+    "subs": [
+     [
+      46.91,
+      48.64,
+      "There was one at every corner."
+     ],
+     [
+      48.64,
+      51.12,
+      "They weren't hung, the way you'd hang a mirror."
+     ],
+     [
+      51.12,
+      55.26,
+      "They were screwed to the frames, on brackets, turned to odd angles."
+     ],
+     [
+      55.26,
+      56.63,
+      "Shaving mirrors."
+     ],
+     [
+      56.63,
+      58.3,
+      "Dressing table mirrors."
+     ],
+     [
+      58.3,
+      60.33,
+      "A wing mirror off a car."
+     ],
+     [
+      60.33,
+      64.12,
+      "I counted fourteen, and not one of them showed me my own face."
+     ]
+    ]
+   },
+   {
+    "id": "2.7",
+    "file": "2_07.flac",
+    "t0": 65.673,
+    "t1": 68.035,
+    "text": "And the third thing was the chair.",
+    "subs": [
+     [
+      65.67,
+      68.04,
+      "And the third thing was the chair."
+     ]
+    ]
+   },
+   {
+    "id": "2.8",
+    "file": "2_08.flac",
+    "t0": 68.585,
+    "t1": 82.43,
+    "text": "It was in the middle of the hall, on its own. An ordinary kitchen chair with a cushion tied to it, and the cushion had gone flat and shiny. The floorboards underneath were worn pale. Somebody had sat there a great deal.",
+    "subs": [
+     [
+      68.59,
+      71.25,
+      "It was in the middle of the hall, on its own."
+     ],
+     [
+      71.25,
+      74.53,
+      "An ordinary kitchen chair with a cushion tied to it,"
+     ],
+     [
+      74.53,
+      77.44,
+      "and the cushion had gone flat and shiny."
+     ],
+     [
+      77.44,
+      80.18,
+      "The floorboards underneath were worn pale."
+     ],
+     [
+      80.18,
+      82.43,
+      "Somebody had sat there a great deal."
+     ]
+    ]
+   },
+   {
+    "id": "2.9",
+    "file": "2_09.flac",
+    "t0": 82.98,
+    "t1": 85.624,
+    "text": "So I sat in it. You would have, too.",
+    "subs": [
+     [
+      82.98,
+      84.25,
+      "So I sat in it."
+     ],
+     [
+      84.25,
+      85.62,
+      "You would have, too."
+     ]
+    ]
+   },
+   {
+    "id": "2.10",
+    "file": "2_10.flac",
+    "t0": 87.674,
+    "t1": 90.575,
+    "text": "And every mirror in the house lined up.",
+    "subs": [
+     [
+      87.67,
+      90.57,
+      "And every mirror in the house lined up."
+     ]
+    ]
+   },
+   {
+    "id": "2.11",
+    "file": "2_11.flac",
+    "t0": 91.125,
+    "t1": 108.514,
+    "text": "From that chair, I could see the kitchen, and the sink, and the window above it. I could see the parlour, right into the corners. I could see up the stairs, and round the top of the stairs, and into both of the bedrooms. Every room she had, all at once, without turning my head.",
+    "subs": [
+     [
+      91.12,
+      93.38,
+      "From that chair, I could see the kitchen,"
+     ],
+     [
+      93.38,
+      96.08,
+      "and the sink, and the window above it."
+     ],
+     [
+      96.08,
+      99.28,
+      "I could see the parlour, right into the corners."
+     ],
+     [
+      99.28,
+      102.73,
+      "I could see up the stairs, and round the top of the stairs,"
+     ],
+     [
+      102.73,
+      104.86,
+      "and into both of the bedrooms."
+     ],
+     [
+      104.86,
+      108.51,
+      "Every room she had, all at once, without turning my head."
+     ]
+    ]
+   },
+   {
+    "id": "2.12",
+    "file": "2_12.flac",
+    "t0": 109.064,
+    "t1": 116.032,
+    "text": "I thought, she was frightened of burglars. An old woman, on her own, at the end of a lane. I thought it was sad.",
+    "subs": [
+     [
+      109.06,
+      111.44,
+      "I thought, she was frightened of burglars."
+     ],
+     [
+      111.44,
+      114.77,
+      "An old woman, on her own, at the end of a lane."
+     ],
+     [
+      114.77,
+      116.03,
+      "I thought it was sad."
+     ]
+    ]
+   },
+   {
+    "id": "2.13",
+    "file": "2_13.flac",
+    "t0": 116.582,
+    "t1": 119.169,
+    "text": "Then I got up, and I started work.",
+    "subs": [
+     [
+      116.58,
+      119.17,
+      "Then I got up, and I started work."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 3,
+  "title": "Two beeps",
+  "dur": 131.75,
+  "frames": 3162,
+  "lines": [
+   {
+    "id": "3.0",
+    "file": "3_00.flac",
+    "t0": 3.0,
+    "t1": 11.693,
+    "text": "The scanner makes a sound while it works. A thin, steady whirr, like a fan in another room. And when it's finished, it beeps. Twice.",
+    "subs": [
+     [
+      3.0,
+      5.46,
+      "The scanner makes a sound while it works."
+     ],
+     [
+      5.46,
+      9.02,
+      "A thin, steady whirr, like a fan in another room."
+     ],
+     [
+      9.02,
+      11.02,
+      "And when it's finished, it beeps."
+     ],
+     [
+      11.02,
+      11.69,
+      "Twice."
+     ]
+    ]
+   },
+   {
+    "id": "3.1",
+    "file": "3_01.flac",
+    "t0": 13.743,
+    "t1": 16.273,
+    "text": "That means it's safe to go back in.",
+    "subs": [
+     [
+      13.74,
+      16.27,
+      "That means it's safe to go back in."
+     ]
+    ]
+   },
+   {
+    "id": "3.2",
+    "file": "3_02.flac",
+    "t0": 16.823,
+    "t1": 30.096,
+    "text": "So that's the job. Set it down, start it from the tablet, walk out. Three minutes. Two beeps. Go in, move it, walk out again. A house that size takes about forty goes. After a while you stop noticing.",
+    "subs": [
+     [
+      16.82,
+      17.95,
+      "So that's the job."
+     ],
+     [
+      17.95,
+      20.9,
+      "Set it down, start it from the tablet, walk out."
+     ],
+     [
+      20.9,
+      21.77,
+      "Three minutes."
+     ],
+     [
+      21.77,
+      22.78,
+      "Two beeps."
+     ],
+     [
+      22.78,
+      25.02,
+      "Go in, move it, walk out again."
+     ],
+     [
+      25.02,
+      28.1,
+      "A house that size takes about forty goes."
+     ],
+     [
+      28.1,
+      30.1,
+      "After a while you stop noticing."
+     ]
+    ]
+   },
+   {
+    "id": "3.3",
+    "file": "3_03.flac",
+    "t0": 30.646,
+    "t1": 36.454,
+    "text": "I did the hall. I did the kitchen. And when I looked at the tablet, the plan was wrong.",
+    "subs": [
+     [
+      30.65,
+      31.89,
+      "I did the hall."
+     ],
+     [
+      31.89,
+      33.44,
+      "I did the kitchen."
+     ],
+     [
+      33.44,
+      36.45,
+      "And when I looked at the tablet, the plan was wrong."
+     ]
+    ]
+   },
+   {
+    "id": "3.4",
+    "file": "3_04.flac",
+    "t0": 37.004,
+    "t1": 38.67,
+    "text": "It had too many rooms.",
+    "subs": [
+     [
+      37.0,
+      38.67,
+      "It had too many rooms."
+     ]
+    ]
+   },
+   {
+    "id": "3.5",
+    "file": "3_05.flac",
+    "t0": 40.22,
+    "t1": 58.014,
+    "text": "That's mirrors. A laser doesn't know what a mirror is. It goes in, it bounces, and it comes back late, so the scanner thinks there's a space behind the glass. It draws you a room that isn't there. Everyone who does this job has seen it. You fix it by getting rid of the mirrors.",
+    "subs": [
+     [
+      40.22,
+      41.36,
+      "That's mirrors."
+     ],
+     [
+      41.36,
+      43.86,
+      "A laser doesn't know what a mirror is."
+     ],
+     [
+      43.86,
+      46.04,
+      "It goes in, it bounces, and it comes back late,"
+     ],
+     [
+      46.04,
+      50.76,
+      "so the scanner thinks there's a space behind the glass."
+     ],
+     [
+      50.76,
+      53.2,
+      "It draws you a room that isn't there."
+     ],
+     [
+      53.2,
+      55.81,
+      "Everyone who does this job has seen it."
+     ],
+     [
+      55.81,
+      58.01,
+      "You fix it by getting rid of the mirrors."
+     ]
+    ]
+   },
+   {
+    "id": "3.6",
+    "file": "3_06.flac",
+    "t0": 58.564,
+    "t1": 65.538,
+    "text": "In the false room behind the kitchen mirror, there was something thin and upright. I took it for a coat stand.",
+    "subs": [
+     [
+      58.56,
+      60.99,
+      "In the false room behind the kitchen mirror,"
+     ],
+     [
+      60.99,
+      63.69,
+      "there was something thin and upright."
+     ],
+     [
+      63.69,
+      65.54,
+      "I took it for a coat stand."
+     ]
+    ]
+   },
+   {
+    "id": "3.7",
+    "file": "3_07.flac",
+    "t0": 67.588,
+    "t1": 74.547,
+    "text": "Please don't move anything. I did think about that. I thought about it for as long as it's just taken me to say it.",
+    "subs": [
+     [
+      67.59,
+      69.46,
+      "Please don't move anything."
+     ],
+     [
+      69.46,
+      71.21,
+      "I did think about that."
+     ],
+     [
+      71.21,
+      74.55,
+      "I thought about it for as long as it's just taken me to say it."
+     ]
+    ]
+   },
+   {
+    "id": "3.8",
+    "file": "3_08.flac",
+    "t0": 75.097,
+    "t1": 80.807,
+    "text": "Then I went round the house with a screwdriver, and I turned all fourteen mirrors to the wall.",
+    "subs": [
+     [
+      75.1,
+      77.87,
+      "Then I went round the house with a screwdriver,"
+     ],
+     [
+      77.87,
+      80.81,
+      "and I turned all fourteen mirrors to the wall."
+     ]
+    ]
+   },
+   {
+    "id": "3.9",
+    "file": "3_09.flac",
+    "t0": 84.357,
+    "t1": 95.083,
+    "text": "After that, it went quickly. It got dark. The electric was off, so I worked by torch. Parlour. Two beeps. Stairs. Two beeps. Front bedroom. Two beeps.",
+    "subs": [
+     [
+      84.36,
+      86.1,
+      "After that, it went quickly."
+     ],
+     [
+      86.1,
+      87.3,
+      "It got dark."
+     ],
+     [
+      87.3,
+      90.33,
+      "The electric was off, so I worked by torch."
+     ],
+     [
+      90.33,
+      91.71,
+      "Parlour."
+     ],
+     [
+      91.71,
+      92.38,
+      "Two beeps."
+     ],
+     [
+      92.38,
+      93.31,
+      "Stairs."
+     ],
+     [
+      93.31,
+      93.86,
+      "Two beeps."
+     ],
+     [
+      93.86,
+      94.54,
+      "Front bedroom."
+     ],
+     [
+      94.54,
+      95.08,
+      "Two beeps."
+     ]
+    ]
+   },
+   {
+    "id": "3.10",
+    "file": "3_10.flac",
+    "t0": 95.633,
+    "t1": 105.563,
+    "text": "While it's running, you wait somewhere it can't see you. I waited in the hall. I stood next to the chair. I didn't sit in it again, and I couldn't have told you why.",
+    "subs": [
+     [
+      95.63,
+      98.69,
+      "While it's running, you wait somewhere it can't see you."
+     ],
+     [
+      98.69,
+      100.34,
+      "I waited in the hall."
+     ],
+     [
+      100.34,
+      102.24,
+      "I stood next to the chair."
+     ],
+     [
+      102.24,
+      105.56,
+      "I didn't sit in it again, and I couldn't have told you why."
+     ]
+    ]
+   },
+   {
+    "id": "3.11",
+    "file": "3_11.flac",
+    "t0": 106.113,
+    "t1": 109.758,
+    "text": "It was during the back bedroom that I first heard the floor.",
+    "subs": [
+     [
+      106.11,
+      109.76,
+      "It was during the back bedroom that I first heard the floor."
+     ]
+    ]
+   },
+   {
+    "id": "3.12",
+    "file": "3_12.flac",
+    "t0": 112.308,
+    "t1": 116.409,
+    "text": "One board. Old houses do that, when the temperature drops.",
+    "subs": [
+     [
+      112.31,
+      113.38,
+      "One board."
+     ],
+     [
+      113.38,
+      116.41,
+      "Old houses do that, when the temperature drops."
+     ]
+    ]
+   },
+   {
+    "id": "3.13",
+    "file": "3_13.flac",
+    "t0": 116.959,
+    "t1": 125.281,
+    "text": "But I noticed when it happened. The scanner had been whirring up there for three minutes, and there hadn't been a sound. Then it beeped, twice.",
+    "subs": [
+     [
+      116.96,
+      118.93,
+      "But I noticed when it happened."
+     ],
+     [
+      118.93,
+      121.65,
+      "The scanner had been whirring up there for three minutes,"
+     ],
+     [
+      121.65,
+      123.58,
+      "and there hadn't been a sound."
+     ],
+     [
+      123.58,
+      125.28,
+      "Then it beeped, twice."
+     ]
+    ]
+   },
+   {
+    "id": "3.14",
+    "file": "3_14.flac",
+    "t0": 125.831,
+    "t1": 127.179,
+    "text": "And then the board.",
+    "subs": [
+     [
+      125.83,
+      127.18,
+      "And then the board."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 4,
+  "title": "The coat stand",
+  "dur": 151.4167,
+  "frames": 3634,
+  "lines": [
+   {
+    "id": "4.0",
+    "file": "4_00.flac",
+    "t0": 3.0,
+    "t1": 24.837,
+    "text": "At ten past eight, I stopped to check my work. I'd done thirty positions. The parlour had come out badly, so I'd left the scanner in there to do it again, on the slow setting. That one takes a quarter of an hour. I sat down at Edith's kitchen table with a flask of tea, and I started it from the tablet, and while it ran, I put the scans together.",
+    "subs": [
+     [
+      3.0,
+      6.13,
+      "At ten past eight, I stopped to check my work."
+     ],
+     [
+      6.13,
+      8.08,
+      "I'd done thirty positions."
+     ],
+     [
+      8.08,
+      9.91,
+      "The parlour had come out badly,"
+     ],
+     [
+      9.91,
+      14.08,
+      "so I'd left the scanner in there to do it again, on the slow setting."
+     ],
+     [
+      14.08,
+      16.31,
+      "That one takes a quarter of an hour."
+     ],
+     [
+      16.31,
+      20.06,
+      "I sat down at Edith's kitchen table with a flask of tea,"
+     ],
+     [
+      20.06,
+      24.84,
+      "and I started it from the tablet, and while it ran, I put the scans together."
+     ]
+    ]
+   },
+   {
+    "id": "4.1",
+    "file": "4_01.flac",
+    "t0": 25.387,
+    "t1": 37.818,
+    "text": "It's the part I like. Every scan is a cloud of dots, millions of them, and you can turn it round in the air, like a model made of dust. You can lift the roof off. You can walk through walls.",
+    "subs": [
+     [
+      25.39,
+      26.97,
+      "It's the part I like."
+     ],
+     [
+      26.97,
+      30.49,
+      "Every scan is a cloud of dots, millions of them,"
+     ],
+     [
+      30.49,
+      34.51,
+      "and you can turn it round in the air, like a model made of dust."
+     ],
+     [
+      34.51,
+      36.21,
+      "You can lift the roof off."
+     ],
+     [
+      36.21,
+      37.82,
+      "You can walk through walls."
+     ]
+    ]
+   },
+   {
+    "id": "4.2",
+    "file": "4_02.flac",
+    "t0": 38.367,
+    "t1": 44.419,
+    "text": "So I lifted the roof off Low Fold. And there was a coat stand in the back bedroom.",
+    "subs": [
+     [
+      38.37,
+      41.53,
+      "So I lifted the roof off Low Fold."
+     ],
+     [
+      41.53,
+      44.42,
+      "And there was a coat stand in the back bedroom."
+     ]
+    ]
+   },
+   {
+    "id": "4.3",
+    "file": "4_03.flac",
+    "t0": 46.469,
+    "t1": 56.454,
+    "text": "I'd been in the back bedroom. I'd carried the tripod in, and I'd carried it out. There was a bed frame, and a chest of drawers. There was no coat stand.",
+    "subs": [
+     [
+      46.47,
+      48.5,
+      "I'd been in the back bedroom."
+     ],
+     [
+      48.5,
+      51.71,
+      "I'd carried the tripod in, and I'd carried it out."
+     ],
+     [
+      51.71,
+      54.88,
+      "There was a bed frame, and a chest of drawers."
+     ],
+     [
+      54.88,
+      56.45,
+      "There was no coat stand."
+     ]
+    ]
+   },
+   {
+    "id": "4.4",
+    "file": "4_04.flac",
+    "t0": 57.004,
+    "t1": 58.293,
+    "text": "I zoomed in.",
+    "subs": [
+     [
+      57.0,
+      58.29,
+      "I zoomed in."
+     ]
+    ]
+   },
+   {
+    "id": "4.5",
+    "file": "4_05.flac",
+    "t0": 58.843,
+    "t1": 71.423,
+    "text": "It was in the corner, behind where the door would have been. It went all the way up. The software will measure anything you click on, so I clicked on the floor, and I clicked on the top. Two metres twenty.",
+    "subs": [
+     [
+      58.84,
+      62.19,
+      "It was in the corner, behind where the door would have been."
+     ],
+     [
+      62.19,
+      64.02,
+      "It went all the way up."
+     ],
+     [
+      64.02,
+      66.72,
+      "The software will measure anything you click on,"
+     ],
+     [
+      66.72,
+      70.02,
+      "so I clicked on the floor, and I clicked on the top."
+     ],
+     [
+      70.02,
+      71.42,
+      "Two metres twenty."
+     ]
+    ]
+   },
+   {
+    "id": "4.6",
+    "file": "4_06.flac",
+    "t0": 71.973,
+    "t1": 74.187,
+    "text": "That's the height of the ceiling.",
+    "subs": [
+     [
+      71.97,
+      74.19,
+      "That's the height of the ceiling."
+     ]
+    ]
+   },
+   {
+    "id": "4.7",
+    "file": "4_07.flac",
+    "t0": 75.737,
+    "t1": 78.244,
+    "text": "It was bent over at the neck, to fit.",
+    "subs": [
+     [
+      75.74,
+      78.24,
+      "It was bent over at the neck, to fit."
+     ]
+    ]
+   },
+   {
+    "id": "4.8",
+    "file": "4_08.flac",
+    "t0": 81.294,
+    "t1": 92.792,
+    "text": "I told myself it was a ghost. I'd walked through my own scan. But I've told you what ghosts look like. You zoom in on a ghost, and it falls apart. There's nothing there but streaks.",
+    "subs": [
+     [
+      81.29,
+      83.57,
+      "I told myself it was a ghost."
+     ],
+     [
+      83.57,
+      85.64,
+      "I'd walked through my own scan."
+     ],
+     [
+      85.64,
+      87.9,
+      "But I've told you what ghosts look like."
+     ],
+     [
+      87.9,
+      91.06,
+      "You zoom in on a ghost, and it falls apart."
+     ],
+     [
+      91.06,
+      92.79,
+      "There's nothing there but streaks."
+     ]
+    ]
+   },
+   {
+    "id": "4.9",
+    "file": "4_09.flac",
+    "t0": 93.342,
+    "t1": 96.196,
+    "text": "I zoomed in on this, and it got clearer.",
+    "subs": [
+     [
+      93.34,
+      96.2,
+      "I zoomed in on this, and it got clearer."
+     ]
+    ]
+   },
+   {
+    "id": "4.10",
+    "file": "4_10.flac",
+    "t0": 96.746,
+    "t1": 105.555,
+    "text": "It had arms. They came down past where the knees should be. It had hands. Every edge of it was sharp. I could have counted the fingers.",
+    "subs": [
+     [
+      96.75,
+      98.01,
+      "It had arms."
+     ],
+     [
+      98.01,
+      100.8,
+      "They came down past where the knees should be."
+     ],
+     [
+      100.8,
+      102.03,
+      "It had hands."
+     ],
+     [
+      102.03,
+      103.85,
+      "Every edge of it was sharp."
+     ],
+     [
+      103.85,
+      105.56,
+      "I could have counted the fingers."
+     ]
+    ]
+   },
+   {
+    "id": "4.11",
+    "file": "4_11.flac",
+    "t0": 106.105,
+    "t1": 111.77,
+    "text": "Three minutes, it had stood there. Nothing that breathes can hold that still for three minutes.",
+    "subs": [
+     [
+      106.11,
+      108.47,
+      "Three minutes, it had stood there."
+     ],
+     [
+      108.47,
+      111.77,
+      "Nothing that breathes can hold that still for three minutes."
+     ]
+    ]
+   },
+   {
+    "id": "4.12",
+    "file": "4_12.flac",
+    "t0": 114.32,
+    "t1": 116.995,
+    "text": "So I went back through the others, in order.",
+    "subs": [
+     [
+      114.32,
+      117.0,
+      "So I went back through the others, in order."
+     ]
+    ]
+   },
+   {
+    "id": "4.13",
+    "file": "4_13.flac",
+    "t0": 117.545,
+    "t1": 123.62,
+    "text": "Position six. The false room, behind the kitchen mirror. There it was. A long way back.",
+    "subs": [
+     [
+      117.55,
+      118.86,
+      "Position six."
+     ],
+     [
+      118.86,
+      121.21,
+      "The false room, behind the kitchen mirror."
+     ],
+     [
+      121.21,
+      122.37,
+      "There it was."
+     ],
+     [
+      122.37,
+      123.62,
+      "A long way back."
+     ]
+    ]
+   },
+   {
+    "id": "4.14",
+    "file": "4_14.flac",
+    "t0": 124.17,
+    "t1": 127.683,
+    "text": "Position nineteen. The back bedroom. In the corner.",
+    "subs": [
+     [
+      124.17,
+      125.58,
+      "Position nineteen."
+     ],
+     [
+      125.58,
+      126.77,
+      "The back bedroom."
+     ],
+     [
+      126.77,
+      127.68,
+      "In the corner."
+     ]
+    ]
+   },
+   {
+    "id": "4.15",
+    "file": "4_15.flac",
+    "t0": 128.233,
+    "t1": 131.799,
+    "text": "Position twenty-four. The landing. By the window.",
+    "subs": [
+     [
+      128.23,
+      129.93,
+      "Position twenty-four."
+     ],
+     [
+      129.93,
+      130.83,
+      "The landing."
+     ],
+     [
+      130.83,
+      131.8,
+      "By the window."
+     ]
+    ]
+   },
+   {
+    "id": "4.16",
+    "file": "4_16.flac",
+    "t0": 132.35,
+    "t1": 136.305,
+    "text": "Position twenty-seven. The stairs. Halfway down.",
+    "subs": [
+     [
+      132.35,
+      134.12,
+      "Position twenty-seven."
+     ],
+     [
+      134.12,
+      135.09,
+      "The stairs."
+     ],
+     [
+      135.09,
+      136.3,
+      "Halfway down."
+     ]
+    ]
+   },
+   {
+    "id": "4.17",
+    "file": "4_17.flac",
+    "t0": 138.355,
+    "t1": 142.703,
+    "text": "It was never in the same place twice. It was never once blurred.",
+    "subs": [
+     [
+      138.35,
+      141.06,
+      "It was never in the same place twice."
+     ],
+     [
+      141.06,
+      142.7,
+      "It was never once blurred."
+     ]
+    ]
+   },
+   {
+    "id": "4.18",
+    "file": "4_18.flac",
+    "t0": 143.253,
+    "t1": 146.879,
+    "text": "And in every one of them, it was turned towards the scanner.",
+    "subs": [
+     [
+      143.25,
+      146.88,
+      "And in every one of them, it was turned towards the scanner."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 5,
+  "title": "The notebook",
+  "dur": 141.9583,
+  "frames": 3407,
+  "lines": [
+   {
+    "id": "5.0",
+    "file": "5_00.flac",
+    "t0": 2.5,
+    "t1": 13.626,
+    "text": "I stood up too fast, and I knocked the flask off the table. It rolled out into the hall, and it stopped against the chair. And when I bent down to get it, I saw the notebook.",
+    "subs": [
+     [
+      2.5,
+      6.55,
+      "I stood up too fast, and I knocked the flask off the table."
+     ],
+     [
+      6.55,
+      10.46,
+      "It rolled out into the hall, and it stopped against the chair."
+     ],
+     [
+      10.46,
+      13.63,
+      "And when I bent down to get it, I saw the notebook."
+     ]
+    ]
+   },
+   {
+    "id": "5.1",
+    "file": "5_01.flac",
+    "t0": 14.176,
+    "t1": 19.589,
+    "text": "It was tied underneath the seat, with string. There was a pencil pushed through the knot.",
+    "subs": [
+     [
+      14.18,
+      17.43,
+      "It was tied underneath the seat, with string."
+     ],
+     [
+      17.43,
+      19.59,
+      "There was a pencil pushed through the knot."
+     ]
+    ]
+   },
+   {
+    "id": "5.2",
+    "file": "5_02.flac",
+    "t0": 20.139,
+    "t1": 24.445,
+    "text": "It was a list. Times down one side. Rooms down the other.",
+    "subs": [
+     [
+      20.14,
+      21.28,
+      "It was a list."
+     ],
+     [
+      21.28,
+      23.08,
+      "Times down one side."
+     ],
+     [
+      23.08,
+      24.44,
+      "Rooms down the other."
+     ]
+    ]
+   },
+   {
+    "id": "5.3",
+    "file": "5_03.flac",
+    "t0": 25.995,
+    "t1": 28.593,
+    "text": "Ten past two. Landing. Still.",
+    "subs": [
+     [
+      25.99,
+      27.27,
+      "Ten past two."
+     ],
+     [
+      27.27,
+      27.98,
+      "Landing."
+     ],
+     [
+      27.98,
+      28.59,
+      "Still."
+     ]
+    ]
+   },
+   {
+    "id": "5.4",
+    "file": "5_04.flac",
+    "t0": 29.143,
+    "t1": 31.76,
+    "text": "Twenty to three. Landing. Still.",
+    "subs": [
+     [
+      29.14,
+      30.39,
+      "Twenty to three."
+     ],
+     [
+      30.39,
+      31.13,
+      "Landing."
+     ],
+     [
+      31.13,
+      31.76,
+      "Still."
+     ]
+    ]
+   },
+   {
+    "id": "5.5",
+    "file": "5_05.flac",
+    "t0": 32.31,
+    "t1": 35.066,
+    "text": "Five past three. Landing. Still.",
+    "subs": [
+     [
+      32.31,
+      33.73,
+      "Five past three."
+     ],
+     [
+      33.73,
+      34.45,
+      "Landing."
+     ],
+     [
+      34.45,
+      35.07,
+      "Still."
+     ]
+    ]
+   },
+   {
+    "id": "5.6",
+    "file": "5_06.flac",
+    "t0": 35.616,
+    "t1": 36.525,
+    "text": "Dozed.",
+    "subs": [
+     [
+      35.62,
+      36.52,
+      "Dozed."
+     ]
+    ]
+   },
+   {
+    "id": "5.7",
+    "file": "5_07.flac",
+    "t0": 38.075,
+    "t1": 40.695,
+    "text": "Six minutes past three. Kitchen.",
+    "subs": [
+     [
+      38.08,
+      39.96,
+      "Six minutes past three."
+     ],
+     [
+      39.96,
+      40.7,
+      "Kitchen."
+     ]
+    ]
+   },
+   {
+    "id": "5.8",
+    "file": "5_08.flac",
+    "t0": 43.745,
+    "t1": 50.166,
+    "text": "I read that again. One minute. She'd closed her eyes for one minute, and it had come down the stairs.",
+    "subs": [
+     [
+      43.75,
+      45.17,
+      "I read that again."
+     ],
+     [
+      45.17,
+      46.24,
+      "One minute."
+     ],
+     [
+      46.24,
+      50.17,
+      "She'd closed her eyes for one minute, and it had come down the stairs."
+     ]
+    ]
+   },
+   {
+    "id": "5.9",
+    "file": "5_09.flac",
+    "t0": 50.716,
+    "t1": 63.942,
+    "text": "I turned to the front. The first page had been copied out of an older book, and the date on it was thirty-one years ago. It said, \"Tom showed me the photograph today. I have never seen him look so relieved.\"",
+    "subs": [
+     [
+      50.72,
+      52.38,
+      "I turned to the front."
+     ],
+     [
+      52.38,
+      55.5,
+      "The first page had been copied out of an older book,"
+     ],
+     [
+      55.5,
+      58.21,
+      "and the date on it was thirty-one years ago."
+     ],
+     [
+      58.21,
+      61.64,
+      "It said, \"Tom showed me the photograph today."
+     ],
+     [
+      61.64,
+      63.94,
+      "I have never seen him look so relieved.\""
+     ]
+    ]
+   },
+   {
+    "id": "5.10",
+    "file": "5_10.flac",
+    "t0": 64.492,
+    "t1": 68.732,
+    "text": "I didn't know who Tom was. I didn't understand that line at all.",
+    "subs": [
+     [
+      64.49,
+      66.58,
+      "I didn't know who Tom was."
+     ],
+     [
+      66.58,
+      68.73,
+      "I didn't understand that line at all."
+     ]
+    ]
+   },
+   {
+    "id": "5.11",
+    "file": "5_11.flac",
+    "t0": 70.282,
+    "t1": 71.404,
+    "text": "I do now.",
+    "subs": [
+     [
+      70.28,
+      71.4,
+      "I do now."
+     ]
+    ]
+   },
+   {
+    "id": "5.12",
+    "file": "5_12.flac",
+    "t0": 73.454,
+    "t1": 80.391,
+    "text": "Then I turned to the end. The writing was bigger there, as if she knew somebody else was going to have to read it.",
+    "subs": [
+     [
+      73.45,
+      75.27,
+      "Then I turned to the end."
+     ],
+     [
+      75.27,
+      77.1,
+      "The writing was bigger there,"
+     ],
+     [
+      77.1,
+      80.39,
+      "as if she knew somebody else was going to have to read it."
+     ]
+    ]
+   },
+   {
+    "id": "5.13",
+    "file": "5_13.flac",
+    "t0": 80.941,
+    "t1": 87.919,
+    "text": "\"It does not move while it is looked at. That is all I have learned. If you have touched the mirrors, put them back.\"",
+    "subs": [
+     [
+      80.94,
+      83.53,
+      "\"It does not move while it is looked at."
+     ],
+     [
+      83.53,
+      85.46,
+      "That is all I have learned."
+     ],
+     [
+      85.46,
+      87.92,
+      "If you have touched the mirrors, put them back.\""
+     ]
+    ]
+   },
+   {
+    "id": "5.14",
+    "file": "5_14.flac",
+    "t0": 90.969,
+    "t1": 93.476,
+    "text": "So then I understood the chair.",
+    "subs": [
+     [
+      90.97,
+      93.48,
+      "So then I understood the chair."
+     ]
+    ]
+   },
+   {
+    "id": "5.15",
+    "file": "5_15.flac",
+    "t0": 94.026,
+    "t1": 107.372,
+    "text": "She'd taken off every door, so there was nothing for it to stand behind. She'd put a mirror on every corner. And then she had sat down, in the middle of her own house, for thirty-one years, and held it still.",
+    "subs": [
+     [
+      94.03,
+      98.63,
+      "She'd taken off every door, so there was nothing for it to stand behind."
+     ],
+     [
+      98.63,
+      101.13,
+      "She'd put a mirror on every corner."
+     ],
+     [
+      101.13,
+      104.57,
+      "And then she had sat down, in the middle of her own house,"
+     ],
+     [
+      104.57,
+      107.37,
+      "for thirty-one years, and held it still."
+     ]
+    ]
+   },
+   {
+    "id": "5.16",
+    "file": "5_16.flac",
+    "t0": 109.422,
+    "t1": 113.923,
+    "text": "And it had never moved for the scanner, because the scanner was looking at it.",
+    "subs": [
+     [
+      109.42,
+      113.92,
+      "And it had never moved for the scanner, because the scanner was looking at it."
+     ]
+    ]
+   },
+   {
+    "id": "5.17",
+    "file": "5_17.flac",
+    "t0": 114.473,
+    "t1": 123.82,
+    "text": "That was the only reason I'd got this far. Every time I started that thing, I was holding it. And every time it beeped, I was letting it go.",
+    "subs": [
+     [
+      114.47,
+      117.26,
+      "That was the only reason I'd got this far."
+     ],
+     [
+      117.26,
+      120.78,
+      "Every time I started that thing, I was holding it."
+     ],
+     [
+      120.78,
+      123.82,
+      "And every time it beeped, I was letting it go."
+     ]
+    ]
+   },
+   {
+    "id": "5.18",
+    "file": "5_18.flac",
+    "t0": 126.37,
+    "t1": 131.426,
+    "text": "And then I remembered that it was running now. In the parlour. I could hear it.",
+    "subs": [
+     [
+      126.37,
+      129.29,
+      "And then I remembered that it was running now."
+     ],
+     [
+      129.29,
+      130.36,
+      "In the parlour."
+     ],
+     [
+      130.36,
+      131.43,
+      "I could hear it."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 6,
+  "title": "The parlour",
+  "dur": 166.7917,
+  "frames": 4003,
+  "lines": [
+   {
+    "id": "6.0",
+    "file": "6_00.flac",
+    "t0": 1.5,
+    "t1": 8.055,
+    "text": "The front door was about five metres away. The parlour was on my left, and I had to go past it.",
+    "subs": [
+     [
+      1.5,
+      4.59,
+      "The front door was about five metres away."
+     ],
+     [
+      4.59,
+      8.05,
+      "The parlour was on my left, and I had to go past it."
+     ]
+    ]
+   },
+   {
+    "id": "6.1",
+    "file": "6_01.flac",
+    "t0": 8.605,
+    "t1": 11.775,
+    "text": "I didn't hear a footstep. I heard one board.",
+    "subs": [
+     [
+      8.6,
+      10.41,
+      "I didn't hear a footstep."
+     ],
+     [
+      10.41,
+      11.77,
+      "I heard one board."
+     ]
+    ]
+   },
+   {
+    "id": "6.2",
+    "file": "6_02.flac",
+    "t0": 14.325,
+    "t1": 16.846,
+    "text": "It was just inside the doorway.",
+    "subs": [
+     [
+      14.32,
+      16.85,
+      "It was just inside the doorway."
+     ]
+    ]
+   },
+   {
+    "id": "6.3",
+    "file": "6_03.flac",
+    "t0": 17.396,
+    "t1": 23.443,
+    "text": "I had the torch in one hand, and the tablet in the other. I didn't look round. I pressed start.",
+    "subs": [
+     [
+      17.4,
+      20.94,
+      "I had the torch in one hand, and the tablet in the other."
+     ],
+     [
+      20.94,
+      22.26,
+      "I didn't look round."
+     ],
+     [
+      22.26,
+      23.44,
+      "I pressed start."
+     ]
+    ]
+   },
+   {
+    "id": "6.4",
+    "file": "6_04.flac",
+    "t0": 25.493,
+    "t1": 38.361,
+    "text": "The scan comes up on the screen while it's being made. One stripe at a time, as the head turns. The fireplace. The window. The far wall. And then the doorway. The one I was standing next to.",
+    "subs": [
+     [
+      25.49,
+      28.74,
+      "The scan comes up on the screen while it's being made."
+     ],
+     [
+      28.74,
+      31.83,
+      "One stripe at a time, as the head turns."
+     ],
+     [
+      31.83,
+      33.08,
+      "The fireplace."
+     ],
+     [
+      33.08,
+      33.91,
+      "The window."
+     ],
+     [
+      33.91,
+      35.08,
+      "The far wall."
+     ],
+     [
+      35.08,
+      36.6,
+      "And then the doorway."
+     ],
+     [
+      36.6,
+      38.36,
+      "The one I was standing next to."
+     ]
+    ]
+   },
+   {
+    "id": "6.5",
+    "file": "6_05.flac",
+    "t0": 40.41,
+    "t1": 42.032,
+    "text": "It was in the doorway.",
+    "subs": [
+     [
+      40.41,
+      42.03,
+      "It was in the doorway."
+     ]
+    ]
+   },
+   {
+    "id": "6.6",
+    "file": "6_06.flac",
+    "t0": 42.582,
+    "t1": 53.618,
+    "text": "It filled it, from the top to the bottom. It had one hand on the frame. If I'd put my arm out, I'd have touched it. I hadn't turned my head, and I did not turn my head.",
+    "subs": [
+     [
+      42.58,
+      45.16,
+      "It filled it, from the top to the bottom."
+     ],
+     [
+      45.16,
+      47.43,
+      "It had one hand on the frame."
+     ],
+     [
+      47.43,
+      50.34,
+      "If I'd put my arm out, I'd have touched it."
+     ],
+     [
+      50.34,
+      53.62,
+      "I hadn't turned my head, and I did not turn my head."
+     ]
+    ]
+   },
+   {
+    "id": "6.7",
+    "file": "6_07.flac",
+    "t0": 54.168,
+    "t1": 58.115,
+    "text": "In the corner of the screen, it said, battery, four percent.",
+    "subs": [
+     [
+      54.17,
+      58.12,
+      "In the corner of the screen, it said, battery, four percent."
+     ]
+    ]
+   },
+   {
+    "id": "6.8",
+    "file": "6_08.flac",
+    "t0": 60.665,
+    "t1": 63.374,
+    "text": "So I had three minutes, or I had less.",
+    "subs": [
+     [
+      60.67,
+      63.37,
+      "So I had three minutes, or I had less."
+     ]
+    ]
+   },
+   {
+    "id": "6.9",
+    "file": "6_09.flac",
+    "t0": 63.924,
+    "t1": 76.825,
+    "text": "I went sideways, with my back flat against the opposite wall, and I kept my eyes on the tablet. On the screen, there was a gap between it and the wall, and I was going to have to be in that gap.",
+    "subs": [
+     [
+      63.92,
+      68.03,
+      "I went sideways, with my back flat against the opposite wall,"
+     ],
+     [
+      68.03,
+      70.82,
+      "and I kept my eyes on the tablet."
+     ],
+     [
+      70.82,
+      74.48,
+      "On the screen, there was a gap between it and the wall,"
+     ],
+     [
+      74.48,
+      76.82,
+      "and I was going to have to be in that gap."
+     ]
+    ]
+   },
+   {
+    "id": "6.10",
+    "file": "6_10.flac",
+    "t0": 77.375,
+    "t1": 83.809,
+    "text": "I watched myself go past it. I was a streak. I was the only thing in that picture that was blurred.",
+    "subs": [
+     [
+      77.37,
+      79.47,
+      "I watched myself go past it."
+     ],
+     [
+      79.47,
+      80.89,
+      "I was a streak."
+     ],
+     [
+      80.89,
+      83.81,
+      "I was the only thing in that picture that was blurred."
+     ]
+    ]
+   },
+   {
+    "id": "6.11",
+    "file": "6_11.flac",
+    "t0": 85.859,
+    "t1": 91.18,
+    "text": "It smelled like a room that had been shut for years. In a house with no doors.",
+    "subs": [
+     [
+      85.86,
+      89.15,
+      "It smelled like a room that had been shut for years."
+     ],
+     [
+      89.15,
+      91.18,
+      "In a house with no doors."
+     ]
+    ]
+   },
+   {
+    "id": "6.12",
+    "file": "6_12.flac",
+    "t0": 93.73,
+    "t1": 101.552,
+    "text": "There was a mirror by the front door, turned to the wall. I reached up, and I turned it back. I think I felt I owed her that.",
+    "subs": [
+     [
+      93.73,
+      97.24,
+      "There was a mirror by the front door, turned to the wall."
+     ],
+     [
+      97.24,
+      99.67,
+      "I reached up, and I turned it back."
+     ],
+     [
+      99.67,
+      101.55,
+      "I think I felt I owed her that."
+     ]
+    ]
+   },
+   {
+    "id": "6.13",
+    "file": "6_13.flac",
+    "t0": 102.102,
+    "t1": 106.585,
+    "text": "And then I got the door open. And behind me, the whirring stopped.",
+    "subs": [
+     [
+      102.1,
+      104.12,
+      "And then I got the door open."
+     ],
+     [
+      104.12,
+      106.58,
+      "And behind me, the whirring stopped."
+     ]
+    ]
+   },
+   {
+    "id": "6.14",
+    "file": "6_14.flac",
+    "t0": 108.135,
+    "t1": 111.381,
+    "text": "There weren't any beeps. The battery had just died.",
+    "subs": [
+     [
+      108.13,
+      109.56,
+      "There weren't any beeps."
+     ],
+     [
+      109.56,
+      111.38,
+      "The battery had just died."
+     ]
+    ]
+   },
+   {
+    "id": "6.15",
+    "file": "6_15.flac",
+    "t0": 113.931,
+    "t1": 116.888,
+    "text": "I turned round, and I put the torch on it.",
+    "subs": [
+     [
+      113.93,
+      116.89,
+      "I turned round, and I put the torch on it."
+     ]
+    ]
+   },
+   {
+    "id": "6.16",
+    "file": "6_16.flac",
+    "t0": 117.438,
+    "t1": 125.757,
+    "text": "It was in the hall. It was standing behind the chair, with one hand on the back of it. The way you'd stand behind somebody you knew.",
+    "subs": [
+     [
+      117.44,
+      118.89,
+      "It was in the hall."
+     ],
+     [
+      118.89,
+      123.02,
+      "It was standing behind the chair, with one hand on the back of it."
+     ],
+     [
+      123.02,
+      125.76,
+      "The way you'd stand behind somebody you knew."
+     ]
+    ]
+   },
+   {
+    "id": "6.17",
+    "file": "6_17.flac",
+    "t0": 129.307,
+    "t1": 136.312,
+    "text": "And I understood why the front door was the only one she'd kept. If I shut it, nobody would be looking.",
+    "subs": [
+     [
+      129.31,
+      133.81,
+      "And I understood why the front door was the only one she'd kept."
+     ],
+     [
+      133.81,
+      136.31,
+      "If I shut it, nobody would be looking."
+     ]
+    ]
+   },
+   {
+    "id": "6.18",
+    "file": "6_18.flac",
+    "t0": 136.862,
+    "t1": 147.04,
+    "text": "So I left it open. I walked backwards to the van. I got in without taking my eyes off that hall, and I put the headlights on full, straight through the door.",
+    "subs": [
+     [
+      136.86,
+      138.4,
+      "So I left it open."
+     ],
+     [
+      138.4,
+      140.63,
+      "I walked backwards to the van."
+     ],
+     [
+      140.63,
+      143.48,
+      "I got in without taking my eyes off that hall,"
+     ],
+     [
+      143.48,
+      147.04,
+      "and I put the headlights on full, straight through the door."
+     ]
+    ]
+   },
+   {
+    "id": "6.19",
+    "file": "6_19.flac",
+    "t0": 147.59,
+    "t1": 156.344,
+    "text": "And I reversed. The whole length of that lane, four hundred metres, with my lights on the house. It never moved. It just got smaller.",
+    "subs": [
+     [
+      147.59,
+      148.94,
+      "And I reversed."
+     ],
+     [
+      148.94,
+      150.45,
+      "The whole length of that lane,"
+     ],
+     [
+      150.45,
+      153.66,
+      "four hundred metres, with my lights on the house."
+     ],
+     [
+      153.66,
+      154.94,
+      "It never moved."
+     ],
+     [
+      154.94,
+      156.34,
+      "It just got smaller."
+     ]
+    ]
+   },
+   {
+    "id": "6.20",
+    "file": "6_20.flac",
+    "t0": 158.394,
+    "t1": 160.237,
+    "text": "And then the lane bent.",
+    "subs": [
+     [
+      158.39,
+      160.24,
+      "And then the lane bent."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 7,
+  "title": "Nine days",
+  "dur": 124.5,
+  "frames": 2988,
+  "lines": [
+   {
+    "id": "7.0",
+    "file": "7_00.flac",
+    "t0": 5.0,
+    "t1": 15.781,
+    "text": "I told the solicitor my scanner had broken. I went home. I've got a small flat, on the second floor, in a town with streetlights. I slept for fourteen hours.",
+    "subs": [
+     [
+      5.0,
+      7.85,
+      "I told the solicitor my scanner had broken."
+     ],
+     [
+      7.85,
+      9.1,
+      "I went home."
+     ],
+     [
+      9.1,
+      13.9,
+      "I've got a small flat, on the second floor, in a town with streetlights."
+     ],
+     [
+      13.9,
+      15.78,
+      "I slept for fourteen hours."
+     ]
+    ]
+   },
+   {
+    "id": "7.1",
+    "file": "7_01.flac",
+    "t0": 16.331,
+    "t1": 21.588,
+    "text": "It's thirty-eight miles from Low Fold to where I live. I worked that out later.",
+    "subs": [
+     [
+      16.33,
+      20.09,
+      "It's thirty-eight miles from Low Fold to where I live."
+     ],
+     [
+      20.09,
+      21.59,
+      "I worked that out later."
+     ]
+    ]
+   },
+   {
+    "id": "7.2",
+    "file": "7_02.flac",
+    "t0": 23.138,
+    "t1": 25.809,
+    "text": "On the second night, I heard a floorboard.",
+    "subs": [
+     [
+      23.14,
+      25.81,
+      "On the second night, I heard a floorboard."
+     ]
+    ]
+   },
+   {
+    "id": "7.3",
+    "file": "7_03.flac",
+    "t0": 27.86,
+    "t1": 29.792,
+    "text": "My flat has carpet.",
+    "subs": [
+     [
+      27.86,
+      29.79,
+      "My flat has carpet."
+     ]
+    ]
+   },
+   {
+    "id": "7.4",
+    "file": "7_04.flac",
+    "t0": 32.842,
+    "t1": 33.964,
+    "text": "It had walked.",
+    "subs": [
+     [
+      32.84,
+      33.96,
+      "It had walked."
+     ]
+    ]
+   },
+   {
+    "id": "7.5",
+    "file": "7_05.flac",
+    "t0": 36.514,
+    "t1": 43.323,
+    "text": "I took my doors off the next day. I bought mirrors. I put a chair in the hall. I know how that sounds.",
+    "subs": [
+     [
+      36.51,
+      38.65,
+      "I took my doors off the next day."
+     ],
+     [
+      38.65,
+      40.07,
+      "I bought mirrors."
+     ],
+     [
+      40.07,
+      41.77,
+      "I put a chair in the hall."
+     ],
+     [
+      41.77,
+      43.32,
+      "I know how that sounds."
+     ]
+    ]
+   },
+   {
+    "id": "7.6",
+    "file": "7_06.flac",
+    "t0": 43.873,
+    "t1": 57.247,
+    "text": "And you can hold it. That's the horrible thing. It's easy. You just look. It stands at the end of the hall with its head bent, and it waits. It isn't angry. It doesn't care if you blink. It's waiting for you to sleep.",
+    "subs": [
+     [
+      43.87,
+      45.23,
+      "And you can hold it."
+     ],
+     [
+      45.23,
+      46.59,
+      "That's the horrible thing."
+     ],
+     [
+      46.59,
+      47.46,
+      "It's easy."
+     ],
+     [
+      47.46,
+      48.67,
+      "You just look."
+     ],
+     [
+      48.67,
+      52.4,
+      "It stands at the end of the hall with its head bent, and it waits."
+     ],
+     [
+      52.4,
+      53.7,
+      "It isn't angry."
+     ],
+     [
+      53.7,
+      55.55,
+      "It doesn't care if you blink."
+     ],
+     [
+      55.55,
+      57.25,
+      "It's waiting for you to sleep."
+     ]
+    ]
+   },
+   {
+    "id": "7.7",
+    "file": "7_07.flac",
+    "t0": 57.797,
+    "t1": 62.449,
+    "text": "Edith did that for thirty-one years. I think she must have slept in minutes.",
+    "subs": [
+     [
+      57.8,
+      60.5,
+      "Edith did that for thirty-one years."
+     ],
+     [
+      60.5,
+      62.45,
+      "I think she must have slept in minutes."
+     ]
+    ]
+   },
+   {
+    "id": "7.8",
+    "file": "7_08.flac",
+    "t0": 63.999,
+    "t1": 65.932,
+    "text": "I lasted nine days.",
+    "subs": [
+     [
+      64.0,
+      65.93,
+      "I lasted nine days."
+     ]
+    ]
+   },
+   {
+    "id": "7.9",
+    "file": "7_09.flac",
+    "t0": 68.482,
+    "t1": 77.679,
+    "text": "On the ninth day, I rang my sister. I didn't tell her what it was about. I sent her one of the scans, and I said, what can you see in the corner?",
+    "subs": [
+     [
+      68.48,
+      71.09,
+      "On the ninth day, I rang my sister."
+     ],
+     [
+      71.09,
+      73.24,
+      "I didn't tell her what it was about."
+     ],
+     [
+      73.24,
+      77.68,
+      "I sent her one of the scans, and I said, what can you see in the corner?"
+     ]
+    ]
+   },
+   {
+    "id": "7.10",
+    "file": "7_10.flac",
+    "t0": 78.229,
+    "t1": 80.842,
+    "text": "And she said, \"Is that a coat stand?\"",
+    "subs": [
+     [
+      78.23,
+      80.84,
+      "And she said, \"Is that a coat stand?\""
+     ]
+    ]
+   },
+   {
+    "id": "7.11",
+    "file": "7_11.flac",
+    "t0": 82.892,
+    "t1": 86.151,
+    "text": "I looked up. And the end of my hall was empty.",
+    "subs": [
+     [
+      82.89,
+      83.96,
+      "I looked up."
+     ],
+     [
+      83.96,
+      86.15,
+      "And the end of my hall was empty."
+     ]
+    ]
+   },
+   {
+    "id": "7.12",
+    "file": "7_12.flac",
+    "t0": 89.201,
+    "t1": 94.076,
+    "text": "My sister lives an hour away, by car. She's got two little girls.",
+    "subs": [
+     [
+      89.2,
+      92.43,
+      "My sister lives an hour away, by car."
+     ],
+     [
+      92.43,
+      94.08,
+      "She's got two little girls."
+     ]
+    ]
+   },
+   {
+    "id": "7.13",
+    "file": "7_13.flac",
+    "t0": 94.626,
+    "t1": 106.077,
+    "text": "I opened that scan, and I looked at it as hard as I've ever looked at anything. I told her to delete it. I said it was nothing. And in the morning, it was back at the end of my hall.",
+    "subs": [
+     [
+      94.63,
+      96.16,
+      "I opened that scan,"
+     ],
+     [
+      96.16,
+      99.6,
+      "and I looked at it as hard as I've ever looked at anything."
+     ],
+     [
+      99.6,
+      101.35,
+      "I told her to delete it."
+     ],
+     [
+      101.35,
+      102.95,
+      "I said it was nothing."
+     ],
+     [
+      102.95,
+      106.08,
+      "And in the morning, it was back at the end of my hall."
+     ]
+    ]
+   },
+   {
+    "id": "7.14",
+    "file": "7_14.flac",
+    "t0": 108.127,
+    "t1": 116.449,
+    "text": "But I'd slept. That whole night, while it was walking there and walking back, I'd slept. It was the best night's sleep of my life.",
+    "subs": [
+     [
+      108.13,
+      109.47,
+      "But I'd slept."
+     ],
+     [
+      109.47,
+      114.07,
+      "That whole night, while it was walking there and walking back, I'd slept."
+     ],
+     [
+      114.07,
+      116.45,
+      "It was the best night's sleep of my life."
+     ]
+    ]
+   },
+   {
+    "id": "7.15",
+    "file": "7_15.flac",
+    "t0": 116.999,
+    "t1": 119.94,
+    "text": "And after that, I knew what it would feel like.",
+    "subs": [
+     [
+      117.0,
+      119.94,
+      "And after that, I knew what it would feel like."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ch": 8,
+  "title": "Whoever looked last",
+  "dur": 122.0833,
+  "frames": 2930,
+  "lines": [
+   {
+    "id": "8.0",
+    "file": "8_00.flac",
+    "t0": 4.0,
+    "t1": 12.178,
+    "text": "I left something out, earlier. There was one more line in the notebook. It was the last thing she wrote, and I should have read it to you then.",
+    "subs": [
+     [
+      4.0,
+      6.14,
+      "I left something out, earlier."
+     ],
+     [
+      6.14,
+      8.41,
+      "There was one more line in the notebook."
+     ],
+     [
+      8.41,
+      12.18,
+      "It was the last thing she wrote, and I should have read it to you then."
+     ]
+    ]
+   },
+   {
+    "id": "8.1",
+    "file": "8_01.flac",
+    "t0": 14.229,
+    "t1": 22.449,
+    "text": "\"It belongs to whoever looked last. I could give it to anyone. The postman. The girl in the shop. I have decided not to.\"",
+    "subs": [
+     [
+      14.23,
+      16.67,
+      "\"It belongs to whoever looked last."
+     ],
+     [
+      16.67,
+      18.27,
+      "I could give it to anyone."
+     ],
+     [
+      18.27,
+      19.23,
+      "The postman."
+     ],
+     [
+      19.23,
+      20.81,
+      "The girl in the shop."
+     ],
+     [
+      20.81,
+      22.45,
+      "I have decided not to.\""
+     ]
+    ]
+   },
+   {
+    "id": "8.2",
+    "file": "8_02.flac",
+    "t0": 25.999,
+    "t1": 29.492,
+    "text": "So that was Tom. That was why he looked so relieved.",
+    "subs": [
+     [
+      26.0,
+      27.48,
+      "So that was Tom."
+     ],
+     [
+      27.48,
+      29.49,
+      "That was why he looked so relieved."
+     ]
+    ]
+   },
+   {
+    "id": "8.3",
+    "file": "8_03.flac",
+    "t0": 30.042,
+    "t1": 42.728,
+    "text": "She could have been free, on any day of those thirty-one years. All it would have taken was a photograph. And she took the doors off, and she sat down in that chair, so that nobody else would ever have to.",
+    "subs": [
+     [
+      30.04,
+      33.95,
+      "She could have been free, on any day of those thirty-one years."
+     ],
+     [
+      33.95,
+      36.64,
+      "All it would have taken was a photograph."
+     ],
+     [
+      36.64,
+      40.38,
+      "And she took the doors off, and she sat down in that chair,"
+     ],
+     [
+      40.38,
+      42.73,
+      "so that nobody else would ever have to."
+     ]
+    ]
+   },
+   {
+    "id": "8.4",
+    "file": "8_04.flac",
+    "t0": 43.278,
+    "t1": 46.889,
+    "text": "I think she was the bravest person I've ever heard of.",
+    "subs": [
+     [
+      43.28,
+      46.89,
+      "I think she was the bravest person I've ever heard of."
+     ]
+    ]
+   },
+   {
+    "id": "8.5",
+    "file": "8_05.flac",
+    "t0": 49.439,
+    "t1": 50.752,
+    "text": "I'm not like her.",
+    "subs": [
+     [
+      49.44,
+      50.75,
+      "I'm not like her."
+     ]
+    ]
+   },
+   {
+    "id": "8.6",
+    "file": "8_06.flac",
+    "t0": 53.302,
+    "t1": 57.886,
+    "text": "I couldn't give it to my sister. I couldn't do that to somebody I know.",
+    "subs": [
+     [
+      53.3,
+      55.43,
+      "I couldn't give it to my sister."
+     ],
+     [
+      55.43,
+      57.89,
+      "I couldn't do that to somebody I know."
+     ]
+    ]
+   },
+   {
+    "id": "8.7",
+    "file": "8_07.flac",
+    "t0": 60.436,
+    "t1": 61.824,
+    "text": "But I don't know you.",
+    "subs": [
+     [
+      60.44,
+      61.82,
+      "But I don't know you."
+     ]
+    ]
+   },
+   {
+    "id": "8.8",
+    "file": "8_08.flac",
+    "t0": 66.374,
+    "t1": 80.159,
+    "text": "It's been in every part of this. You can go back and check. The upstairs window, when I drove up. The mirror on the stairs. The doorway, across the hall from the table. I put it where you'd look at it without noticing.",
+    "subs": [
+     [
+      66.37,
+      68.47,
+      "It's been in every part of this."
+     ],
+     [
+      68.47,
+      70.25,
+      "You can go back and check."
+     ],
+     [
+      70.25,
+      72.75,
+      "The upstairs window, when I drove up."
+     ],
+     [
+      72.75,
+      74.78,
+      "The mirror on the stairs."
+     ],
+     [
+      74.78,
+      77.68,
+      "The doorway, across the hall from the table."
+     ],
+     [
+      77.68,
+      80.16,
+      "I put it where you'd look at it without noticing."
+     ]
+    ]
+   },
+   {
+    "id": "8.9",
+    "file": "8_09.flac",
+    "t0": 80.709,
+    "t1": 84.403,
+    "text": "I haven't looked. I had my eyes shut before this started.",
+    "subs": [
+     [
+      80.71,
+      81.86,
+      "I haven't looked."
+     ],
+     [
+      81.86,
+      84.4,
+      "I had my eyes shut before this started."
+     ]
+    ]
+   },
+   {
+    "id": "8.10",
+    "file": "8_10.flac",
+    "t0": 86.953,
+    "t1": 92.396,
+    "text": "It walks. So I can't tell you how long you've got. It depends how far away you are.",
+    "subs": [
+     [
+      86.95,
+      87.85,
+      "It walks."
+     ],
+     [
+      87.85,
+      90.21,
+      "So I can't tell you how long you've got."
+     ],
+     [
+      90.21,
+      92.4,
+      "It depends how far away you are."
+     ]
+    ]
+   },
+   {
+    "id": "8.11",
+    "file": "8_11.flac",
+    "t0": 92.946,
+    "t1": 95.357,
+    "text": "If it helps, do the doors first.",
+    "subs": [
+     [
+      92.95,
+      95.36,
+      "If it helps, do the doors first."
+     ]
+    ]
+   },
+   {
+    "id": "8.12",
+    "file": "8_12.flac",
+    "t0": 97.907,
+    "t1": 102.788,
+    "text": "There is one way out of it. You know what it is, now. Edith never took it.",
+    "subs": [
+     [
+      97.91,
+      99.62,
+      "There is one way out of it."
+     ],
+     [
+      99.62,
+      101.38,
+      "You know what it is, now."
+     ],
+     [
+      101.38,
+      102.79,
+      "Edith never took it."
+     ]
+    ]
+   },
+   {
+    "id": "8.13",
+    "file": "8_13.flac",
+    "t0": 103.338,
+    "t1": 104.246,
+    "text": "I did.",
+    "subs": [
+     [
+      103.34,
+      104.25,
+      "I did."
+     ]
+    ]
+   },
+   {
+    "id": "8.14",
+    "file": "8_14.flac",
+    "t0": 107.296,
+    "t1": 109.541,
+    "text": "I'd like to think you're more like her.",
+    "subs": [
+     [
+      107.3,
+      109.54,
+      "I'd like to think you're more like her."
+     ]
+    ]
+   }
+  ]
+ }
+]
