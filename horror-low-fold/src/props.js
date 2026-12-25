@@ -355,7 +355,7 @@ export function makeCase() { // hard equipment case, front with latches at +z
   k.box(0.09, 0.0012, 0.05, MT('#8d8d84', 0.6, 0, K.plain, 0.6), [0.1, H + 0.0088, -0.02], { rad: 0.0004 }); group.add(k.build('caseBody')); return { group, size: [W, H, D] };
 }
 export function makeSlateKey() { // an iron key lying on the ground under a roofing slate; slate(k) lifts and slides the slate off
-  const group = new THREE.Group(); group.name = 'slateKey'; const s = new Kit(67), S = MT('#3b4148', 0.62, 0, K.slate, 0.8), R = rng(5), sh = new THREE.Shape(), pts = [];
+  const group = new THREE.Group(); group.name = 'slateKey'; const s = new Kit(67), S = MT('#3b4148', 0.62, 0, K.slate, 0.14), R = rng(5), sh = new THREE.Shape(), pts = [];
   for (const [x0, y0, x1, y1] of [[-0.125, -0.2, 0.125, -0.2], [0.125, -0.2, 0.125, 0.2], [0.125, 0.2, -0.125, 0.2], [-0.125, 0.2, -0.125, -0.2]]) for (let i = 0; i < 22; i++) pts.push([lerp(x0, x1, i / 22) + (R() - 0.5) * 0.005, lerp(y0, y1, i / 22) + (R() - 0.5) * 0.005]); pts.forEach((p, i) => (i ? sh.lineTo(...p) : sh.moveTo(...p)));
   s.add(new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: true, bevelSize: 0.0016, bevelThickness: 0.0014, bevelSegments: 2 }), S, { r: [-PI / 2, 0, 0], p: [0, 0.0014, 0] }); const slate = new THREE.Group(); slate.add(s.build('slateMesh')); group.add(slate);
   const k = new Kit(68), I = MT('#3a3632', 0.5, 0.85, K.rust, 0.45), ring = []; for (let i = 0; i < 28; i++) { const a = (i / 28) * TAU; ring.push([Math.cos(a) * 0.0135, 0.0038, -0.036 + Math.sin(a) * 0.0165]); } k.tube(ring, 0.0028, I, { closed: true, n: 80, seg: 10 }); k.between([0, 0.0038, -0.02], [0, 0.0038, 0.052], [[0.0048, 0], [0.0032, 0.05], [0.0048, 0.1], [0.0032, 0.15], [0.0031, 0.9], [0.0035, 1]], I);
