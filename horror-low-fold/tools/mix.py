@@ -11,7 +11,7 @@ from scipy.signal import butter, fftconvolve, resample_poly, sosfilt, sosfiltfil
 
 SR = 48000
 TAU = 2 * np.pi
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOT = os.environ.get('LF_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')   # LF_ROOT: a recut (tools/recut.py)
 NAR = json.load(open(f'{ROOT}/src/narration.json'))
 START = np.cumsum([0] + [c['frames'] / 24 for c in NAR])   # film time at which each chapter begins
 
@@ -432,4 +432,4 @@ def build(c, out, cues):
     if os.environ.get('MIX_STEMS'): save(f'ch{c}_voice', v); save(f'ch{c}_bed', bed)
     print(f'ch{c} {m.n / SR:.4f}s  {lufs(y):.1f} LUFS  peak {20 * np.log10(np.abs(y).max()):.1f} dBFS  guard at most {8.686 * lg.min():.1f} dB, more than 3 dB for {100 * np.mean(lg < -.345):.1f}% of the time', flush=True)
 if __name__ == '__main__':
-    q = build_cues(); [build(c, sys.argv[2], q) for c in (range(9) if sys.argv[1] == 'all' else [int(sys.argv[1])])]
+    q = json.load(open(f'{ROOT}/src/cues.json')) if os.environ.get('LF_ROOT') else build_cues(); [build(c, sys.argv[2], q) for c in (range(9) if sys.argv[1] == 'all' else [int(sys.argv[1])])]
