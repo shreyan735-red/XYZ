@@ -23,7 +23,7 @@ function outdoors(root, sky = 0) {
 const own = root => { root.traverse(q => { if (q.isMesh) q.material = Array.isArray(q.material) ? q.material.map(m => cl(m)) : cl(q.material); }); return root; }, cl = m => { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.userData = {}; return c; };
 
 runChapter(1, async stage => {
-  const house = makeHouse(stage, { mirrors: false, scanner: false }), { scene, inn, it } = house, ext = makeExterior({ envMap: stage.envMap }), { van, lane } = ext;
+  const house = makeHouse(stage, { scanner: false }), M = house.mirrors, HALL_GLASS = ['frontDoorL', 'frontDoorR', 'overDoor', 'kitchenDoor', 'parlourDoor'], { scene, inn, it } = house, ext = makeExterior({ envMap: stage.envMap }), { van, lane } = ext;
   const gap = { value: 0 }; { const m = ext.group.getObjectByName('drystone').material, old = m.onBeforeCompile; m.onBeforeCompile = (a, b) => { old.call(m, a, b); a.uniforms.uGap = gap; a.fragmentShader = a.fragmentShader.replace('void main() {', 'uniform float uGap;\nvoid main() {\n if (uGap > .5 && vWp.z < -11. && vWp.z > -34. && abs(vWp.x - 3.) < 40.) discard;'); }; } // the yard wall behind the house, lifted out when we look through to the field
   const thorns = []; ext.group.traverse(q => { if (q.name === 'hawthorn') thorns.push(q); });
   outdoors(ext.group); { const g = ext.group.getObjectByName('fields').material; g.polygonOffset = true; g.polygonOffsetFactor = 4; g.polygonOffsetUnits = 16; } // the yard and the hall floor share y = 0
@@ -59,7 +59,8 @@ runChapter(1, async stage => {
   function world(t, { s = 17, facing = true, head = 0, tail = head, rain = 0, inside = false, near = true, itOn = false, door = 0, q = 1, props = '', wip = 0, shadow = null, farm = 0, field = false, dim, clip = 0.1 } = {}) {
     cam.near = clip; ext.van.place(s, facing); van.setLights(head, tail); van.setWipers(wip); ext.update(t, { rain }); ext.setWindows(false); glass.visible = !inside; panes.forEach(m => { m.visible = inside; }); doorIn.forEach((m, i) => { m.material = (inside ? matIn : matOut)[i]; }); ext.setQuality(q); if (shadow) ext.setShadowFocus(...shadow);
     { const k = [s, facing, head > 0, near, inside, itOn, door, props, wip, farm, field].join(); if (k !== shadowKey) { shadowKey = k; stage.renderer.shadowMap.needsUpdate = true; } }
-    rooms.forEach(g => { g.visible = near; }); inn.setDoor(door); inn.setDust(t, 0); house.torchOff().light('dusk', t, dim ?? (inside ? 1 : 0.4)); ext.farm.visible = !!farm; lock.visible = props.includes('lock');
+    rooms.forEach(g => { g.visible = near; }); M.group.visible = near && (inside || props.includes('lock')); // the mirrors are first seen, unremarked, as the door opens and shuts
+    inn.setDoor(door); inn.setDust(t, 0); house.torchOff().light('dusk', t, dim ?? (inside ? 1 : 0.4)); ext.farm.visible = !!farm; lock.visible = props.includes('lock');
     box.group.visible = props.includes('case'); sk.group.visible = props.includes('slate'); hill.visible = !!farm; thorns.forEach(q => { q.visible = !farm; }); gap.value = field ? 1 : 0; house.placeIt(itOn ? 'upstairsWindow' : null); if (itOn) { it.group.position.set(itOn === true ? -3.16 : itOn, Y1, 3.62); it.setLook({ dark: 0, rim: 1.2 }); }
   }
   it.material.emissive = new THREE.Color('#77736b'); it.material.emissiveIntensity = 0.1; // the grey of the sky on it: enough to be a curtain
@@ -87,6 +88,6 @@ runChapter(1, async stage => {
     { name: 'key', t0: SLATE, look: OUT, draw: (t, u, k) => { world(t, { props: 'slate' }); sk.lift(1); return shoot(mix3([0.62, 0.52, 5.42], [0.6, 0.46, 5.36], k), [0.55, 0.03, 5.0], 25, t, 0.3); } },
     { name: 'door', t0: said('1.8', 'And I let') - 0.3, look: OUT, draw: (t, u, k) => {
       turn.rotation.z = PI / 2 - 1.45 * eio(prog(t, KEY, KEY + 0.4)); const o = 0.02 * prog(t, LATCH, LATCH + 0.1) + 0.93 * eio(prog(t, OPEN, OPEN + 1.0)); world(t, { props: 'lock', door: o, dim: 0.35 }); const a = esin(prog(t, OPEN + 0.05, SHUT - 0.45)); return shoot(mix3([0.02 - 0.012 * u, 1.14, 4.98 - 0.03 * u], [0, 1.5, 4.0], a), mix3([-0.22, 0.99, 3.84], [0.05, 1.42, -2], a), lerp(34, 44, a), t, 0.5); } },
-    { name: 'inside', t0: SHUT - 0.62, out: 0.5, look: HALL, draw: (t, u, k) => { world(t, { inside: true, door: 0.55 * (1 - Math.pow(prog(t, SHUT - 0.75, SHUT), 1.6)) }); inn.setDust(t, 0.7); return shoot([0.12, 1.5, lerp(-0.5, -0.8, k)], [0.0, 1.35, 3.8], 40, t, 0.5); } },
+    { name: 'inside', t0: SHUT - 0.62, out: 0.5, look: HALL, draw: (t, u, k) => { world(t, { inside: true, door: 0.55 * (1 - Math.pow(prog(t, SHUT - 0.75, SHUT), 1.6)) }); inn.setDust(t, 0.7); M.bake(scene, [0.12, 1.5, lerp(-0.5, -0.8, k)], HALL_GLASS, 320, { bounces: 0 }); return shoot([0.12, 1.5, lerp(-0.5, -0.8, k)], [0.0, 1.35, 3.8], 40, t, 0.5); } },
   ];
 });
