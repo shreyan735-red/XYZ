@@ -1,0 +1,15 @@
+{
+  "name": "explainer-shuffle",
+  "private": true,
+  "description": "3D vertical explainer: why a shuffled deck of cards has almost certainly never existed before",
+  "scripts": {
+    "video": "node src/drive.cjs video video.mp4"
+  },
+  "dependencies": {
+    "opentype.js": "^1.3.4",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

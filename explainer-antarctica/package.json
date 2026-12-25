@@ -1,0 +1,15 @@
+{
+  "name": "explainer-antarctica",
+  "private": true,
+  "description": "3D vertical explainer: why the biggest desert on Earth is Antarctica",
+  "scripts": {
+    "video": "node src/drive.cjs video video.mp4"
+  },
+  "dependencies": {
+    "opentype.js": "^1.3.4",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
