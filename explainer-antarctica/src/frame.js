@@ -49,7 +49,7 @@ export async function makeFrame({ wipe }) {
   // world: [scene, camera] for this moment; sh: shade strength behind [headline, headline + number, lower labels]
   function draw(world, t, { sh = [0.3, 0, 0], notes = [], tags = [], bloom = 0.16, exposure = 1, under = [] } = {}) {
     heads.forEach(h => h.update(t)); shade.uniforms.k.value.set(...sh);
-    const c = TL.wipes.find(x => Math.abs(t - x) < 0.42), va = c ? env(t, c - 0.34, c - 0.05, c + 0.03, c + 0.4) : 0; veil.uniforms.a.value = va; veil.uniforms.t.value = c ? t - c + 0.4 : 0;
+    const c = TL.wipes.find(x => Math.abs(t - x) < 0.42), va = c ? env(t, c - 0.19, c, c, c + 0.21) : 0; veil.uniforms.a.value = va; veil.uniforms.t.value = c ? t - c + 0.4 : 0;
     const passes = [world, ...under, [shadeS, flat]]; if (va > 0.001) passes.push([veilS, flat]); passes.push([hud, hc]);
     const ctx = stage.draw(passes, t, { bloom, exposure, fade: 1 });
     notes.forEach(([s, y, size, a, x = 540]) => note(ctx, s, x, y, size, a)); tags.forEach(a => tag(ctx, ...a)); captions(ctx, t);

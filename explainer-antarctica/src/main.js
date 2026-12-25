@@ -7,11 +7,11 @@ import { makeThermo, makeGauge, makeCloud, makeFall, makeDrops, makePenguin } fr
 import { makeGlobe, makeMaps } from './geo.js';
 // wipe: a bright gust of blowing snow
 const WIPE = `void main(){ vec2 q = (u - .5) * vec2(.5625, 1.); float s = q.x * 1.0 + q.y * .35; float n = fbm(vec3(q.x * 2.2 - t * 5., q.y * 5. + t, t * 1.4)), m = fbm(vec3(q.x * 3.5 - t * 11., q.y * 17., 4. + t)); float d = .62 * n + .38 * m;
-  vec3 c = mix(vec3(.05,.24,.62), vec3(.70,.92,1.10), smoothstep(.28, .66, d)); gl_FragColor = vec4(c, smoothstep(0., 1., a * 2.3 - .75 * (1. - d) - .5 * abs(s))); }`;
+  vec3 c = mix(vec3(.05,.24,.62), vec3(.95,1.35,1.70), smoothstep(.30, .72, d)); gl_FragColor = vec4(c, smoothstep(0., 1., a * 2.3 - .75 * (1. - d) - .5 * abs(s))); }`;
 const S = TL.scenes, mv = (a, b, k) => a.map((x, i) => lerp(x, b[i], k));
 let draw;
 async function init() {
-  const f = await makeFrame({ wipe: WIPE }), { envMap, put, label, hud } = f, M = getMaps(), scene = () => { const s = new THREE.Scene(); s.environment = envMap; s.environmentIntensity = 0.55; const k = new THREE.DirectionalLight('#fff0d8', 3.0); k.position.set(-4, 4, 3.2); const l = new THREE.DirectionalLight('#9fd0ff', 0.9); l.position.set(3, 2, 4); s.add(k, l); return s; };
+  const f = await makeFrame({ wipe: WIPE }), { envMap, put, hud } = f, M = getMaps(), scene = () => { const s = new THREE.Scene(); s.environment = envMap; s.environmentIntensity = 0.55; const k = new THREE.DirectionalLight('#fff0d8', 3.0); k.position.set(-4, 4, 3.2); const l = new THREE.DirectionalLight('#9fd0ff', 0.9); l.position.set(3, 2, 4); s.add(k, l); return s; };
   // --- worlds ---
   const A = scene(), ca = camera(46), grA = makeGrains({ count: 700, box: [18, 5, 16], center: [0, 2.2, -4], size: 0.022, stretch: 0.32, color: [1.9, 1.15, 0.5] }), gust = makeGrains({ count: 1500, box: [16, 8, 14], center: [0, 3, -3], size: 0.03, stretch: 0.55, color: [1.9, 1.1, 0.45], seed: 8 }), snA = makeGrains({ count: 420, box: [16, 7, 14], center: [0, 3, -3], size: 0.03, stretch: 0.1, color: [1.6, 1.8, 2], seed: 9 }), puff = makePuffs(8);
   A.add(makeSky(), makeTerrain(M.dune, M.ice), puff, grA, gust, snA);
@@ -24,8 +24,8 @@ async function init() {
   const D = scene(), cd = camera(46), zc = -2, cut = makeCut(M.iceF.at, zc, 9.5), snD = makeGrains({ count: 260, box: [22, 6, 8], center: [0, 3, 0], size: 0.05, stretch: 0.2, color: [1.6, 1.8, 2], seed: 14 }); D.add(makeSky(), makeTerrain(M.iceF, M.iceF, { cols: 170, rows: 260 }), cut, snD);
   const E = scene(), ce = camera(52), snE = makeGrains({ count: 700, box: [14, 7, 14], center: [0, 3, 0], size: 0.03, stretch: 0.25, color: [1.7, 1.9, 2.1], seed: 19 }); E.add(makeSky(), makeTerrain(M.crev, M.crev), snE);
   const F = scene(), cf = camera(44), sea = makeSea(), bergs = makeBergs([[7.5, -21, 2.3, 2.1], [2.2, -38, 3.4, 3.4], [16, -46, 5, 4.6], [4.4, -13.5, 0.8, 0.6], [11, -30, 1.4, 1.0]]), snF = makeGrains({ count: 220, box: [12, 6, 12], center: [0, 3, -2], size: 0.026, stretch: 0.06, color: [1.6, 1.8, 2], seed: 24 }); F.add(makeSky(), makeTerrain(M.coast, M.coast), sea, bergs, snF);
-  const pens = Array.from({ length: 5 }, () => { const p = makePenguin(); F.add(p.group); return p; }), splash = makeGrains({ count: 1, box: [1, 1, 1] });
-  const spl = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: '#eaf8ff', emissive: '#8fd4ff', emissiveIntensity: 0.6 }), 46); spl.frustumCulled = false; F.add(spl); void splash;
+  const pens = Array.from({ length: 5 }, () => { const p = makePenguin(); F.add(p.group); return p; });
+  const spl = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: '#eaf8ff', emissive: '#8fd4ff', emissiveIntensity: 0.6 }), 46); spl.frustumCulled = false; F.add(spl);
   // --- HUD ---
   const bar = r => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(17, 300, 8, 20), new THREE.MeshPhysicalMaterial({ color: '#ff2a1e', emissive: hdrFor('#ff3a26'), emissiveIntensity: 0.65, roughness: 0.3 })); m.rotation.z = r; return m; }, X = new THREE.Group(), b1 = bar(0.8), b2 = bar(-0.8); X.add(b1, b2); hud.add(X);
   const line = makeLine(C.gold, 8, 0.9); hud.add(line);

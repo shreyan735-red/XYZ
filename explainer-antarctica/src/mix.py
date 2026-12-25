@@ -197,7 +197,7 @@ bed = music * push * (1 - 0.70 * duck) * 0.50 + (sfx + hits) * (1 - 0.52 * duck)
 bed -= 0.4 * duck * sosfiltfilt(butter(1, [900, 3600], 'band', fs=SR, output='sos'), bed, axis=1)
 # in the pauses, accents stay below the voice's own peaks
 bed *= np.minimum(1, smooth(minimum_filter1d(0.62 / np.maximum(np.abs(bed).max(axis=0), 0.62), int(0.03 * SR)), 0.025))
-# safety ceiling: in every 250 ms window of active speech both bed channels stay 9.8 dB under the voice. Active = voice within
+# safety ceiling: in every 250 ms window of active speech both bed channels stay 13 dB under the voice. Active = voice within
 # 14 dB of the average of its line, or centred on a word and within 19 dB; what is left are the pauses, where the bed may open up.
 # Each line as a whole also keeps the bed 13.2 dB down (mono), so the mix is never more than 0.3 dB above the voice alone.
 # Solved on a 1 kHz control track: windows that are too loud pull the gain down around them, repeat.
@@ -210,7 +210,7 @@ near = np.argmin([np.maximum(np.maximum(a / 1000 - ms, ms - z / 1000), 0) for a,
 ref = np.array([np.sqrt(np.mean(pv[a:z])) for a, z in span])[near]
 word = np.zeros(len(vr), bool)
 for w in WORDS: word[int(w['t0'] * 1000): int(w['t1'] * 1000) + 1] = True
-need = np.where((vr > ref * 10 ** (-14 / 20)) | word, vr * 10 ** (-9.8 / 20), 1e3)
+need = np.where((vr > ref * 10 ** (-14 / 20)) | word, vr * 10 ** (-13 / 20), 1e3)
 lg = np.zeros(len(vr))   # log gain
 for _ in range(600):
     e2 = np.exp(2 * lg); over = np.log(np.minimum(1, need / np.maximum(win(bl * e2), win(br * e2))))
