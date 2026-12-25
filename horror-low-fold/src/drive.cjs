@@ -20,8 +20,8 @@ async function open() {
   await page.evaluate(s => { window.SCALE = s[0]; window.CH = s[1]; }, [scale, parseInt(process.env.CH || '0', 10)]);
   await page.addScriptTag({ content: bundle });
   await page.evaluate(() => window.ready);
-  const grab = async t => {
-    const url = await page.evaluate(tt => { window.render(tt); return document.getElementById('out').toDataURL('image/png'); }, t);
+  const grab = async (t, type = 'image/png') => { // video frames travel as near-lossless JPEG: a third of the time of PNG
+    const url = await page.evaluate(([tt, ty]) => { window.render(tt); return document.getElementById('out').toDataURL(ty, 0.98); }, [t, type]);
     return Buffer.from(url.split(',')[1], 'base64');
   };
   return { browser, grab };
@@ -29,10 +29,10 @@ async function open() {
 
 async function segment(out, fps, from, to) {
   const { browser, grab } = await open();
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-threads', '1', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-vf', 'scale=in_range=full:out_range=tv', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-threads', '1', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = from; i < to; i++) {
-    const buf = await grab(i / fps);
+    const buf = await grab(i / fps, 'image/jpeg');
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if ((i - from) % 24 === 0) console.log(`segment ${from}: ${i - from}/${to - from}`);
   }

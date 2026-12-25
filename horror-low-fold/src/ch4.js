@@ -78,7 +78,7 @@ runChapter(4, async stage => {
     { name: 'dust', t0: at('4.1') - 0.35, in: 0.5, look: D, draw: (t, u, k) => { const e = eio(prog(u, 0, 6.5)), a = -0.95 + u * 0.06; dust(); const c = mix3([-0.8, 4.3, 2.4], [0, 2.35, -0.6], e); return [[houseS, aim(orbit(a, lerp(3.6, 17.5, e), lerp(1.5, 5.0, e), c), c, 38, t, 0.3)]]; } },
     { name: 'through the walls', t0: said('4.1', 'You can walk') - 0.2, look: D, draw: (t, u, k) => { walls.set({ fadeNear: 0.35 }); const x = lerp(-3.6, 2.4, k); return [[wallsS, aim([x, 1.5, 0.75], [x + 3, 1.42, 0.35], 58, t, 0.2)]]; } },
     { name: 'roof', t0: at('4.2') - 0.35, look: D, draw: (t, u, k) => {
-      const l = esin(prog(t, LIFT[0], LIFT[1])), d = eio(prog(t, LIFT[0] + 1.6, 45.2)), a = 0.62 + u * 0.05; dust({ itGain: lerp(0.12, 1.0, esin(prog(t, 40.2, 42.2))), outside: lerp(0.5, 0.25, l) }, l * 4.2);
+      const l = esin(prog(t, LIFT[0], LIFT[1])), d = eio(prog(t, LIFT[0] + 1.6, 45.2)), a = 0.62 + u * 0.05; dust({ itGain: lerp(0.12, 0.75, esin(prog(t, 40.2, 42.2))), outside: lerp(0.5, 0.25, l) }, l * 4.2);
       const c = mix3([0, 2.8, -0.6], [1.9, 3.6, -0.7], d); return [[houseS, aim(orbit(a, lerp(14, 7.2, d), lerp(7.5, 4.7, d), c), c, 38, t, 0.3)]]; } },
 
     { name: 'the real room', t0: at('4.3') - 0.45, look: { ...GRADE.torch, exposure: 1.9 }, draw: (t, u, k) => { // bed, drawers, and the empty corner: it ends exactly where the scan begins
