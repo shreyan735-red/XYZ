@@ -9,7 +9,7 @@ import { makeTabletScreen, toScreen, TW, TH } from './tablet.js';
 import cues from './cues.json';
 
 const Q = cues.chapters[4], SNAP = Q.scanSnap, LIFT = Q.roofLift[0], D = GRADE.dots;
-const NIGHT = { ...GRADE.night, exposure: 2.6 }, TOP = 0.75; // table top
+const NIGHT = { ...GRADE.night, exposure: 3.0 }, TOP = 0.75; // table top
 
 runChapter(4, async stage => {
   const DATA = await loadScans(['house', 'back', 'kitchen', 'landing', 'stairs', 'ghost']);
