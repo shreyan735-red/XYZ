@@ -1,0 +1,15 @@
+{
+  "name": "explainer-tardigrade",
+  "private": true,
+  "description": "3D vertical explainer: the tardigrade, the tiny animal that survived open space",
+  "scripts": {
+    "video": "node src/drive.cjs video video.mp4"
+  },
+  "dependencies": {
+    "opentype.js": "^1.3.4",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
